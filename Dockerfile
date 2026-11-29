@@ -52,4 +52,7 @@ COPY --from=builder --chown=node:node /app/scripts ./scripts
 COPY --from=builder --chown=node:node /app/.next ./.next
 USER node
 EXPOSE 3000
+# Imajda curl/wget yok: kontrol node ile yapilir (Coolify Dockerfile HEALTHCHECK'ini algilar). Yalniz liveness (/api/health, DB'ye dokunmaz).
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node_modules/.bin/next", "start", "-p", "3000", "-H", "0.0.0.0"]
