@@ -169,7 +169,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          <img src="/logo-h-white.png" alt="PORTZEN" width={116} height={30} className="h-7 w-auto opacity-90" />
+          <img src="/logo-h-white.png" alt="PORTZEN" width={116} height={30} loading="lazy" decoding="async" className="h-7 w-auto opacity-90" />
           <div className="flex flex-col items-center sm:items-end gap-1">
             <span>© {new Date().getFullYear()} PORTZEN — Tüm hakları saklıdır.</span>
             <span>
