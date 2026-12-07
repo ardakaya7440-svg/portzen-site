@@ -14,13 +14,21 @@ import { logoBox } from "@/lib/logo-box";
  */
 const MIN_FOR_MARQUEE = 6;
 
+/** Anlamlı marka adı yoksa (boş, 1-2 karakter ya da yalnız rakam) alt boş bırakılır: "1".."9" gibi alt metinler erişilebilirlik/SEO gürültüsüdür. */
+export function brandAlt(name: string | null | undefined, hidden = false): string {
+  if (hidden) return "";
+  const n = (name ?? "").trim();
+  if (n.length <= 2 || /^\d+$/.test(n)) return "";
+  return n;
+}
+
 function Logo({ b, hidden = false }: { b: PublicBrand; hidden?: boolean }) {
   if (!b.logo) return null;
   const box = logoBox(b.logo.width, b.logo.height);
   const img = (
     <img
       src={`/api/media/${b.logo.id}`}
-      alt={hidden ? "" : b.name}
+      alt={brandAlt(b.name, hidden)}
       width={box.width}
       height={box.height}
       loading="lazy"
@@ -32,8 +40,17 @@ function Logo({ b, hidden = false }: { b: PublicBrand; hidden?: boolean }) {
   );
   const cls = "group/logo flex h-20 shrink-0 items-center justify-center px-6 sm:px-8";
   if (b.url && !hidden) {
+    // Alt boşsa bağlantı adsız kalmasın: site adresinin host kısmı erişilebilir ad olur.
+    let host: string | undefined;
+    if (!brandAlt(b.name)) {
+      try {
+        host = new URL(b.url).hostname.replace(/^www\./, "");
+      } catch {
+        host = undefined;
+      }
+    }
     return (
-      <a href={b.url} target="_blank" rel="noopener noreferrer nofollow" className={cn(cls, "rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate")}>
+      <a href={b.url} aria-label={host} target="_blank" rel="noopener noreferrer nofollow" className={cn(cls, "rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate")}>
         {img}
       </a>
     );
