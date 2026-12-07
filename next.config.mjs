@@ -51,6 +51,7 @@ const nextConfig = {
       }
     : {}),
   async headers() {
+    const STATIK_ONBELLEK = 'public, max-age=2592000, stale-while-revalidate=86400';
     const guvenlik = [
       { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
       { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -81,7 +82,13 @@ const nextConfig = {
     );
     const rules = [
       { source: '/:path*', headers: guvenlik },
-      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }
+      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // Statik varlıklar (public/): dosya adı sabit olduğundan immutable DEĞİL, 30 gün + 1 gün SWR.
+      // Değişen görsel/video yeni adla yayınlanmalı. HTML ve /_next/static (Next kendi immutable'ını verir) etkilenmez.
+      { source: '/assets/:path*', headers: [{ key: 'Cache-Control', value: STATIK_ONBELLEK }] },
+      { source: '/videos/:path*', headers: [{ key: 'Cache-Control', value: STATIK_ONBELLEK }] },
+      { source: '/tarzlar/:path*', headers: [{ key: 'Cache-Control', value: STATIK_ONBELLEK }] },
+      { source: '/:file(logo[\\w-]*\\.png|mark-white\\.png|og-image\\.png)', headers: [{ key: 'Cache-Control', value: STATIK_ONBELLEK }] }
     ];
     // Staging/önizleme (NEXT_PUBLIC_SITE_ENV tanımlı ve "production" değil): tüm site noindex.
     if ((process.env.NEXT_PUBLIC_SITE_ENV || 'production') !== 'production') {
