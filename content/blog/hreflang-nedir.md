@@ -50,7 +50,7 @@ HTTP başlığıyla sayfa dışı bilgi verme mantığını [robots meta ve X-Ro
 Belgeye göre hreflang değeri bir ya da isteğe bağlı olarak iki koddan oluşur ve kodlar kısa çizgiyle ayrılır:
 
 - İlk kod dili gösterir ve ISO 639-1 listesinden olmalıdır. Kodlar, ISO 639-2 için dil kodlama kuruluşu (Language Coding Agency) olarak atanan ABD Kongre Kütüphanesi'nin ISO 639-1 kodlarını da gösteren [kod listesinde](https://www.loc.gov/standards/iso639-2/php/code_list.php) görülebilir: Türkçe için `tr`, İngilizce için `en`, Almanca için `de`.
-- İkinci kod isteğe bağlıdır, bölgeyi gösterir ve ISO 3166-1 Alpha 2 listesinden olmalıdır. Türkiye için `TR`, Almanya için `DE`.
+- İkinci kod isteğe bağlıdır, bölgeyi gösterir ve ISO 3166-1 Alpha 2 listesinden olmalıdır. Google belgesi Türkiye ya da Almanya için kod örneği vermez; Birleşmiş Milletler İstatistik Bölümü'nün ISO alpha-2 kodlarını da gösteren [M49 ülke listesine](https://unstats.un.org/unsd/methodology/m49/overview/) göre Türkiye için `TR`, Almanya için `DE`, Avusturya için `AT` kullanılır.
 
 Bu iki listede olmayan kodlar desteklenmez; belgenin örneği `es-419`'dur. Değer büyük-küçük harf duyarlı değildir, ama belgeye göre bölge kodunu büyük harfle yazmak ISO kuralına uyar.
 
@@ -126,3 +126,4 @@ Erişim tarihi: 9 Aralık 2026.
 
 - [Google Search Central, Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions)
 - [Library of Congress, ISO 639-2 ve ISO 639-1 dil kodları listesi](https://www.loc.gov/standards/iso639-2/php/code_list.php)
+- [UN Statistics Division, Standard country or area codes (M49), ISO alpha-2 sütunu](https://unstats.un.org/unsd/methodology/m49/overview/)
