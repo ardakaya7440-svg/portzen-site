@@ -44,6 +44,18 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [n8n Kendi Sunucunuzda mı, Bulutta mı?](https://portzenai.com/blog/n8n-kendi-sunucunda-mi-bulutta-mi)
 - [Self-Hosted Yapay Zekâ Sistemleri Nedir?](https://portzenai.com/blog/self-hosted-yapay-zeka-nedir)
 
+## Teknik SEO, erişilebilirlik ve yapay zekâ rehberleri
+
+- [Google Search Console Kurulumu ve Site Doğrulama](https://portzenai.com/blog/google-search-console-kurulumu)
+- [Search Console Dizine Eklenmeme Durumları Ne Anlama Gelir?](https://portzenai.com/blog/dizine-eklenmeme-durumlari-anlami)
+- [Googlebot'u Ters DNS ile Doğrulama](https://portzenai.com/blog/googlebot-dogrulama-ters-dns)
+- [LocalBusiness Yapılandırılmış Verisi](https://portzenai.com/blog/localbusiness-yapilandirilmis-veri)
+- [Görsel Alt Metni Nasıl Yazılır?](https://portzenai.com/blog/gorsel-alt-metni-nasil-yazilir)
+- [Form Erişilebilirliği](https://portzenai.com/blog/form-erisilebilirligi)
+- [logrotate ile Diskin Loglarla Dolmasını Önleme](https://portzenai.com/blog/logrotate-disk-dolmasi)
+- [Model Context Protocol (MCP) Nedir?](https://portzenai.com/blog/model-context-protocol-nedir)
+- [App Store İnceleme Red Nedenleri](https://portzenai.com/blog/app-store-inceleme-red-nedenleri)
+
 ## Kurumsal
 
 - [Hakkımızda](https://portzenai.com/hakkimizda)
