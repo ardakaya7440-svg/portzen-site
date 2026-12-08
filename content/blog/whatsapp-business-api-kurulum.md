@@ -5,6 +5,7 @@ category: "ai"
 description: "WhatsApp Business API kurulumu için tam rehber. Meta onayı, partner seçimi (Twilio/360dialog/Wati), maliyet ve KOBİ için pratik adımlar."
 keywords: ["whatsapp business api kurulum", "whatsapp business api nedir", "whatsapp business api fiyat", "whatsapp resmi api", "meta business api", "whatsapp business platform"]
 publishedAt: "2026-06-21"
+updatedAt: "2026-12-09"
 author: "Arda Kaya"
 readingTime: "12 dakika"
 relatedServices: ["ai-bot"]
@@ -49,7 +50,7 @@ Türk pazarında pratikte 3-4 ana seçenek var:
 
 ### 1. Twilio
 - Avantaj: Global lider, doküman çok iyi, geliştirici dostu
-- Dezavantaj: USD fiyat ($0.005-0.06 per mesaj), Türkçe destek yok
+- Dezavantaj: Fiyatlar dövizle, Türkçe destek yok
 
 ### 2. 360dialog
 - Avantaj: Avrupa merkezli, EUR fiyat, GDPR uyumlu
@@ -57,7 +58,7 @@ Türk pazarında pratikte 3-4 ana seçenek var:
 
 ### 3. Wati
 - Avantaj: KOBİ dostu, hazır chatbot builder, hızlı kurulum
-- Dezavantaj: Aylık platform ücreti var ($49+), mesaj başı ek ücret
+- Dezavantaj: Aylık platform ücreti var, Meta mesaj ücreti ayrıca eklenir
 
 ### 4. Yerel partner (Türk şirket)
 - Türk ödeme entegrasyonu (Iyzico, PayTR), TL fiyat
@@ -104,31 +105,18 @@ WhatsApp Business API'nın iki maliyeti var:
 
 ### 1. Meta'nın mesaj başı ücreti
 
-Meta, mesajları kategoriye göre fiyatlandırıyor (2026 fiyatları):
+Bu bölüm 9 Aralık 2026'da Meta'nın [resmî fiyatlandırma belgesine](https://developers.facebook.com/docs/whatsapp/pricing) göre güncellendi. Önceki sürümdeki tahmini dolar ve TL tutarları kaynaksız olduğu ve 1 Ekim 2026 değişikliğini yansıtmadığı için kaldırıldı.
 
-| Mesaj türü | Türkiye fiyatı |
-|---|---|
-| **Service** (kullanıcı sordu, siz yanıtladınız) | $0.005 |
-| **Utility** (sipariş onayı, randevu hatırlatma) | $0.010 |
-| **Marketing** (kampanya, promosyon) | $0.025 |
-| **Authentication** (OTP) | $0.0085 |
+- Meta 1 Temmuz 2025'ten beri mesaj başına ücretlendirir. Ücret yalnızca işletmeden kullanıcıya teslim edilen mesajlar için alınır; kullanıcıdan gelen mesajlar ücretsizdir.
+- Ücret, mesaj kategorisine (pazarlama, yardımcı, kimlik doğrulama, hizmet) ve alıcının telefon numarasındaki ülke koduna göre değişir. Türkiye dahil güncel tutarlar Meta'nın aynı sayfadaki tablolarında yayımlanır.
+- 1 Ekim 2026'dan itibaren hizmet mesajları ve pencere içinde gönderilen yardımcı mesajlar yeniden ücretlidir. Her işletme telefon numarası için ayda ilk 1.000 hizmet mesajı ücretsizdir.
+- Doğrudan Meta üzerinden ödemede Türk lirası etkin para birimleri arasında değildir; para birimi mesajlaşma hesabı oluşturulurken seçilir ve sonradan değiştirilemez.
 
 ### 2. BSP platform ücreti
 
-Her BSP kendi ücretini ekliyor:
-- Twilio: $0.005 per mesaj + AWS sunucu maliyetleri (sizin)
-- 360dialog: €49/ay + mesaj maliyeti
-- Wati: $49-$99/ay + mesaj maliyeti
+Her BSP, Meta'nın mesaj ücretine kendi platform ücretini ekler. Tutar ve fatura para birimi sağlayıcıya ve pakete göre değiştiği için teklif alırken Meta ücreti ile sağlayıcı ücretini ayrı satırlarda göstermelerini isteyin.
 
-### Toplam Aylık Maliyet Örnekleri
-
-| Kullanım | Aylık tahmini maliyet |
-|---|---|
-| 1.000 service + 200 utility mesaj | $20-30 (₺600-900) |
-| 5.000 service + 500 utility + 1.000 marketing mesaj | $80-120 (₺2.400-3.600) |
-| 20.000+ karma mesaj | $250+ (₺7.500+) |
-
-Bu **sadece Meta + BSP** maliyeti. Üstüne chatbot platformu, AI asistanı, kurulum ve bakım eklenir.
+Bu **sadece Meta + BSP** maliyeti. Üstüne chatbot platformu, AI asistanı, kurulum ve bakım eklenir. Pencere kurallarını [WhatsApp 24 saat penceresi yazımızda](/blog/whatsapp-24-saat-penceresi) ayrıntılı anlattık.
 
 ## 24 Saat Kuralı + Şablon Mesaj Zorunluluğu
 
