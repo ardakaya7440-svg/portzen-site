@@ -138,7 +138,7 @@ Bu uzantılar birlikte kullanılabilir: her uzantı için `urlset` etiketinin `x
 
 Bu yedi maddeyi geçtiyseniz dosyayı yayımlayabilirsiniz. Bundan sonraki somut adımınız, dosyayı tarayıcınızda açıp adresleri örnekleyerek kontrol etmek ve Search Console'daki Site Haritaları raporundan göndermek olsun.
 
-Yeni sayfaları arama motorlarına hızlıca bildirmek isterseniz IndexNow adlı ayrı bir mekanizma var. IndexNow site haritasının yerine geçmez; gönderilen URL'nin alındığını gösteren HTTP 200 yanıtı dizinleneceği anlamına da gelmez. Bu mekanizma [Perplexity ve Bing/Copilot yazısında](/blog/perplexity-ve-bing-copilot-kaynak-olmak) ayrıca işleniyor.
+Yeni sayfaları arama motorlarına hızlıca bildirmek isterseniz IndexNow adlı ayrı bir mekanizma var. IndexNow site haritasının yerine geçmez; gönderilen URL'nin alındığını gösteren HTTP 200 yanıtı dizinleneceği anlamına da gelmez. Kurulumunu [IndexNow yazımızda](/blog/indexnow-nedir-nasil-kurulur), yapay zekâ destekli aramalarla ilişkisini [Perplexity ve Bing/Copilot yazısında](/blog/perplexity-ve-bing-copilot-kaynak-olmak) ele aldık.
 
 ## Sıkça Sorulan Sorular
 
