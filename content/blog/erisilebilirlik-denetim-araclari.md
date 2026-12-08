@@ -6,7 +6,7 @@ category: "web-tasarim"
 description: "Erişilebilirlik test araçları ne yapabilir, ne yapamaz? W3C'ye göre araç türleri, seçim ölçütleri, otomatik testin sınırları ve insan değerlendirmesinin yeri."
 keywords: ["erişilebilirlik test aracı", "web erişilebilirlik denetimi", "wcag test aracı", "otomatik erişilebilirlik testi", "wcag-em nedir"]
 publishedAt: "2026-12-08"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-09"
 author: "Arda Kaya"
 relatedServices: ["web-tasarim", "web-yazilim"]
 ---
@@ -42,6 +42,20 @@ Birincisi, bazı kontroller otomatikleştirilemez. Araç seçimi rehberine göre
 Üçüncüsü, araç tek başına uygunluğa karar veremez. Değerlendirme kaynakları sayfasına göre hiçbir araç tek başına bir sitenin erişilebilirlik standartlarını karşılayıp karşılamadığını belirleyemez; bunun için bilgili bir insanın değerlendirmesi gerekir.
 
 Görsel alt metni bu sınırı iyi gösteren bir örnektir. W3C'nin görseller öğreticisine göre metin alternatifi, görselin kullanımına, bağlamına ve içeriğine göre yazar tarafından belirlenmelidir. Bir araç alt özniteliğinin hiç olmadığını yakalayabilir, ama yazılan metnin o bağlamda doğru olup olmadığına karar vermek bağlamı bilmeyi gerektirir. Bu çıkarım bizimdir; alt metnin nasıl yazılacağını [alt metin yazımızda](/blog/gorsel-alt-metni-nasil-yazilir) ele aldık. Kolay Kontroller listesinde yer alan görünür klavye odağı gibi konuları elle nasıl deneyeceğinizi [klavye yazımızda](/blog/klavye-ile-gezinme-ve-odak) anlattık.
+
+## Üç yaygın araç: axe, WAVE ve Lighthouse
+
+Bu yazıda kullanılan W3C kaynakları belirli bir aracı önermez. Aşağıdaki üç araç, kendi resmî belgelerinde yazılanlara göre özetlenmiştir; bu seçim bir öneri değil, yalnızca örnektir.
+
+| Araç | Ne yapar | Belgede yazan sınır |
+|---|---|---|
+| axe-core (Deque) | Açık kaynaklı test motoru; WCAG 2.0, 2.1 ve 2.2'nin A, AA ve AAA düzeyleri için kurallar içerir, birim ve entegrasyon testlerine eklenebilir | Belgeye göre WCAG sorunlarının ortalama yüzde 57'sini otomatik bulur; emin olamadığı öğeleri "incomplete" olarak döndürür ve bunlar elle incelenmelidir |
+| WAVE (WebAIM) | Sayfanın üzerine simgeler ve göstergeler ekler; web sitesinden, Chrome, Firefox ve Edge eklentilerinden kullanılabilir | Belgeye göre hata bulunmaması sayfanın erişilebilir ya da uyumlu olduğu anlamına gelmez; WAVE bir sayfanın testi "geçtiğini" söylemez |
+| Lighthouse (Chrome) | Erişilebilirlik puanını tüm erişilebilirlik denetimlerinin ağırlıklı ortalaması olarak hesaplar; ağırlıklar axe'in kullanıcı etkisi değerlendirmelerine dayanır | Belgeye göre her denetim ya geçer ya kalır, kısmen geçmek puan getirmez; elle yapılan denetimler puana katılmaz |
+
+İki ayrıntı, yukarıdaki genel uyarıları somutlaştırır. [axe-core'un belgesi](https://github.com/dequelabs/axe-core) aracın yanlış pozitif vermediğini (hatalar hariç) iddia eder, ama bu, otomatik olarak bulunamayan sorunların da yakalandığı anlamına gelmez. [WAVE'in yardım sayfası](https://wave.webaim.org/help) ise aracın bir alt metnin eşdeğer ve uygun olup olmadığını söyleyemediğini, bu yüzden metni değerlendirilsin diye gösterdiğini yazar. Aynı sayfaya göre tarayıcı eklentileri parola korumalı ve betikle oluşturulan içeriği de değerlendirebilir, çünkü değerlendirme tarayıcının içinde yapılır.
+
+[Lighthouse belgesi](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) puanın nasıl hesaplandığını açıklar: örneğin bir sayfadaki bazı düğmelerin erişilebilir adı varken diğerlerinin yoksa sayfa, ilgili denetimden sıfır alır. Bu yüzden yüksek bir Lighthouse puanı, puana katılmayan elle yapılan denetimlerin de yapıldığı anlamına gelmez; bu bizim çıkarımımızdır.
 
 ## Araç seçerken nelere bakılır?
 
@@ -82,10 +96,13 @@ Bu yazıda kullanılan W3C kaynakları tek bir aracı önermez. W3C, filtreleneb
 
 ## Kaynaklar
 
-Erişim tarihi: 8 Aralık 2026.
+Erişim tarihi: 8 Aralık 2026; axe, WAVE ve Lighthouse kaynakları 9 Aralık 2026.
 
 - [W3C WAI, Selecting Web Accessibility Evaluation Tools](https://www.w3.org/WAI/test-evaluate/tools/selecting/)
 - [W3C WAI, Evaluating Web Accessibility Overview](https://www.w3.org/WAI/test-evaluate/)
 - [W3C WAI, WCAG-EM Overview](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/)
 - [W3C WAI, Easy Checks: Color Contrast](https://www.w3.org/WAI/test-evaluate/easy-checks/color-contrast/) (sayfa taslak olarak işaretli)
 - [W3C WAI, Images Tutorial](https://www.w3.org/WAI/tutorials/images/)
+- [Deque, axe-core (GitHub)](https://github.com/dequelabs/axe-core)
+- [WebAIM, WAVE Help](https://wave.webaim.org/help)
+- [Chrome for Developers, Lighthouse accessibility score](https://developer.chrome.com/docs/lighthouse/accessibility/scoring)
