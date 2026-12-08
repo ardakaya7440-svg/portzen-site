@@ -71,7 +71,7 @@ Kalıp metinden kaçının. Belgenin örneğinde bir ticaret sitesinin bütün s
 
 Markayı kısa tutun. Google'a göre ana sayfanın `<title>` öğesi site hakkında ek bilgi için makul bir yerdir. Diğer sayfalarda ise site adını başlığın başına ya da sonuna, kısa çizgi, iki nokta ya da dikey çizgi gibi bir ayırıcıyla eklemek yeterlidir.
 
-Ana başlığı belirgin yapın. Belge, ana başlığın sayfadaki diğer metinlerden ayırt edilmesini, örneğin daha büyük yazı tipiyle ya da sayfadaki ilk görünür `<h1>` öğesine yazılarak öne çıkarılmasını önerir. Bu yüzden `og:title` etiketini de sayfa başlığıyla uyumlu tutmak gerekir, çünkü Google'ın kaynakları arasındadır; meta açıklamasını ise [meta description yazımızda](/blog/meta-description-nasil-yazilir) anlattık.
+Ana başlığı belirgin yapın. Belge, ana başlığın sayfadaki diğer metinlerden ayırt edilmesini, örneğin daha büyük yazı tipiyle ya da sayfadaki ilk görünür `<h1>` öğesine yazılarak öne çıkarılmasını önerir. `og:title` da Google'ın kaynak listesinde yer aldığı için onu `<title>` ve ana başlıkla çelişmeyecek biçimde yazmak mantıklıdır; bu bizim çıkarımımızdır. Arama sonucundaki açıklama metnini ise [meta description yazımızda](/blog/meta-description-nasil-yazilir) anlattık.
 
 Sayfanın diliyle yazın. Google başlık bağlantısını sayfanın ana dili ve yazı sistemiyle eşleştirmeye çalışır. Türkçe bir sayfanın başlığını İngilizce yazmak, Google'ın farklı bir metin seçmesine yol açabilir.
 
@@ -105,9 +105,9 @@ Google'ın belgesinde böyle bir ayar yoktur. Belgeye göre Google tek tek sitel
 
 Google bir karakter sınırı vermez. Belgeye göre `<title>` uzunluğu için bir sınır yoktur, ancak başlık bağlantısı gerektiğinde, genellikle cihaz genişliğine sığacak şekilde kısaltılır. Bu yüzden ayırt edici kelimeleri başa yazmak mantıklıdır; bu bizim çıkarımımızdır.
 
-### Fiyatı başlığa yazmak sorun olur mu?
+### Uçuş fiyatını başlığa yazarsam Google gösterir mi?
 
-Belge yalnızca uçuş sayfaları için uyarı verir: uçuş fiyatları birkaç dakikada bir değişebildiği için Google'ın sistemleri başlık bağlantısı oluştururken fiyat bilgisini büyük olasılıkla göstermez.
+Büyük olasılıkla hayır. Belge uçuş fiyatlarını `<title>` öğesine yazmamayı önerir: bu fiyatlar bazen birkaç dakikada bir değişebildiği için Google'ın sistemleri uçuş sayfalarında başlık bağlantısı oluştururken fiyat bilgisini büyük olasılıkla göstermez. Belge başka sektörlerdeki fiyatlar için ayrı bir kural vermez.
 
 ## Kaynaklar
 
