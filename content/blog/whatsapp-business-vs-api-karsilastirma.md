@@ -126,7 +126,7 @@ Yurt dışı kaynaklardan okuduğunuz pek çok rehber Türkiye'deki gerçekleri 
 
 **KVKK ve aydınlatma metni:** WhatsApp üzerinden müşteriyle iletişim kuruyorsanız, özellikle pazarlama mesajı atıyorsanız, açık rıza ve aydınlatma metni şart. API üzerinden çalışırken bu süreç daha disipline edilir, BSP sözleşmesinde veri işleme şartları net yazılır. Uygulama tarafında ise süreç işletme sahibinin omuzlarındadır ve denetlemede sıkıntı çıkabilir.
 
-**Faturalandırma ve gider yazma:** WhatsApp Business uygulamasının lisansı ücretsiz olduğu için herhangi bir gider kalemi yok. API tarafında BSP size aylık TL faturalı ödeme yapma imkânı sunar; muhasebeniz için bu çok daha temiz. Doğrudan Meta üzerinden API kullanırsanız ödeme USD ile yapılır, dövizle gider yazma karmaşıklığı çıkar.
+**Faturalandırma ve gider yazma:** WhatsApp Business uygulamasının lisansı ücretsiz olduğu için herhangi bir gider kalemi yok. API tarafında BSP'ler genellikle aylık TL faturalı ödeme imkânı sunar; bunu seçeceğiniz sağlayıcıyla teyit edin. Doğrudan Meta üzerinden API kullanırsanız Meta'nın fiyatlandırma belgesine göre platformda etkin olan 16 para birimi arasında Türk lirası yoktur; ödeme USD ya da EUR gibi bir dövizle yapılır ve para birimi mesajlaşma hesabı oluşturulurken seçilir, sonradan değiştirilemez. Bu da dövizle gider yazma karmaşıklığı çıkarır.
 
 **Mavi tik kurumsal onay süreci:** API üzerinden yeşil ya da mavi tikli "Resmi İşletme" hesabı başvurusu yapılabiliyor. Bu, müşteride güven artırıyor. Uygulamada bu mümkün ama şart çok daha sıkı. Mavi tik müşteri dönüşüm oranını yüzde on beşe varan oranda etkiliyor.
 
