@@ -65,7 +65,7 @@ Fare kullanamayan kişilerin, klavye odağının hangi öğede olduğunu görmes
 
 3.3.8'e göre kimlik doğrulama sürecinin hiçbir adımında bilişsel işlev testi, örneğin bir parolayı hatırlamak ya da bir bulmaca çözmek, zorunlu tutulmamalıdır. Bunun istisnaları şunlardır: bilişsel teste dayanmayan başka bir kimlik doğrulama yöntemi sunulması, kullanıcının testi tamamlamasına yardım eden bir mekanizma bulunması, testin nesne tanımaktan ya da kullanıcının siteye kendi sağladığı metin dışı içeriği tanımaktan ibaret olması.
 
-Ölçütün notları yardımcı mekanizmalara iki örnek verir: hafıza yükünü azaltmak için parola yöneticileriyle parola girişinin desteklenmesi ve yeniden yazma yükünü azaltmak için kopyala yapıştırın desteklenmesi. Parola alanında yapıştırmayı engellemek, notlardaki bu ikinci yardımı ortadan kaldırır. W3C sayfasındaki örnek kişi, e-posta adresini yazıp gelen bağlantıya tıklayarak giriş yapabildiğinde sorunu yaşamaz.
+Ölçütün notları yardımcı mekanizmalara iki örnek verir: hafıza yükünü azaltmak için parola yöneticileriyle parola girişinin desteklenmesi ve yeniden yazma yükünü azaltmak için kopyalayıp yapıştırmaya izin verilmesi. Parola alanında yapıştırmayı engellemek, notlardaki bu ikinci yardımı ortadan kaldırır. W3C sayfasındaki örnek kişi, e-posta adresini yazıp gelen bağlantıya tıklayarak giriş yapabildiğinde sorunu yaşamaz.
 
 AAA düzeyindeki 3.3.9 nesne tanıma ve kullanıcının sağladığı içeriği tanıma istisnalarını da kaldırır. Örnek kişi, "kedi resimlerini seçin" diyen bir doğrulama testinde hangilerinin kedi olduğunu ayırt edemeyen bir kullanıcıdır.
 
