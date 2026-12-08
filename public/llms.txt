@@ -70,6 +70,8 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [Google Sayfa Başlığımı Neden Değiştirdi?](https://portzenai.com/blog/google-basligimi-neden-degistirdi)
 - [Google Sonuçlarında Site Adı Nasıl Belirlenir?](https://portzenai.com/blog/site-adi-google-sonuclari)
 - [IndexNow Nedir, Nasıl Kurulur?](https://portzenai.com/blog/indexnow-nedir-nasil-kurulur)
+- [Site Haritası (sitemap.xml) Nedir, Nasıl Hazırlanır?](https://portzenai.com/blog/sitemap-xml-nedir-nasil-hazirlanir)
+- [Perplexity ve Bing/Copilot'ta Kaynak Olmak](https://portzenai.com/blog/perplexity-ve-bing-copilot-kaynak-olmak)
 
 ## Kurumsal
 
