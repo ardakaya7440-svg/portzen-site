@@ -13,7 +13,7 @@ relatedServices: ["sunucu-bakim-guvenlik", "web-tasarim"]
 
 # Googlebot Nasıl Doğrulanır? Ters DNS ve IP Listesiyle Sahte Botu Ayırmak
 
-Bir isteğin gerçekten Googlebot'tan gelip gelmediğini anlamak için kullanıcı aracı (user agent) satırına değil, isteğin geldiği IP adresine bakılır: adresin ters DNS adı googlebot.com, google.com ya da googleusercontent.com ile bitmeli ve bu ad ileri DNS sorgusunda aynı IP'ye geri çözülmelidir. Google bu iki adımlı yöntemi [Google tarayıcılarını doğrulama belgesinde](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) anlatır ve tek seferlik kontroller için çoğu durumda yeterli sayar. Toplu kontrol içinse Google'ın yayımladığı IP aralığı dosyaları kullanılır.
+Bir isteğin gerçekten Googlebot'tan gelip gelmediğini anlamak için kullanıcı aracı (user agent) satırına değil, isteğin geldiği IP adresine bakılır: adresin ters DNS adı Google'ın alanlarından birinde (googlebot.com, google.com ya da googleusercontent.com) olmalı ve bu ad ileri DNS sorgusunda aynı IP'ye geri çözülmelidir. Googlebot'un kendisi için bu ad googlebot.com altındadır; diğer iki alan Google'ın başka tarayıcı ve getiricilerine aittir. Google bu iki adımlı yöntemi [Google tarayıcılarını doğrulama belgesinde](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) anlatır ve tek seferlik kontroller için çoğu durumda yeterli sayar. Toplu kontrol içinse Google'ın yayımladığı IP aralığı dosyaları kullanılır.
 
 Belgenin sayfasında "Last updated 2026-11-23 UTC" yazıyor; aşağıdaki adımlar 8 Aralık 2026'da okunan sürüme dayanıyor.
 
@@ -72,7 +72,7 @@ Robots.txt davranışındaki fark da burada önem kazanır. Yaygın tarayıcıla
 
 Büyük ölçekli kontrolde Google, tarayıcının IP adresini yayımlanmış Google IP listeleriyle eşleştirmeyi önerir. Her tür için ayrı bir JSON dosyası vardır: yaygın tarayıcılar, AdsBot gibi özel tarayıcılar, kullanıcının tetiklediği getiriciler (kullanıcılar ve Google için ayrı) ve kullanıcının tetiklediği ajanlar. Belgeye göre bu dosyalardaki IP adresleri CIDR biçimindedir.
 
-Yaygın tarayıcılar dosyası şu adrestedir: `https://developers.google.com/static/crawling/ipranges/common-crawlers.json`. 8 Aralık 2026'da açtığımızda dosyanın en üstünde bir `creationTime` alanı ve altında `prefixes` dizisi vardı; dizinin öğeleri `ipv4Prefix` ya da `ipv6Prefix` anahtarı taşıyordu, yani listede hem IPv4 hem IPv6 blokları yer alıyor. Dosyanın oluşturulma zamanı açtığımız gün güncellenmiş görünüyordu; bu nedenle listeyi bir kez indirip kalıcı bir engelleme ya da izin listesine gömmek yerine düzenli aralıklarla yeniden çekmek daha güvenlidir. Google belgede bir yenileme sıklığı vermez.
+Yaygın tarayıcılar dosyası şu adrestedir: `https://developers.google.com/static/crawling/ipranges/common-crawlers.json`. Dosyada bir `creationTime` alanı ve `ipv4Prefix` ya da `ipv6Prefix` anahtarlı öğelerden oluşan bir `prefixes` dizisi bulunur; yani listede hem IPv4 hem IPv6 blokları yer alır. Liste zamanla değişebildiği için onu bir kez indirip kalıcı bir engelleme ya da izin listesine gömmek yerine düzenli aralıklarla yeniden çekmek daha güvenlidir; bu bizim önerimizdir, Google belgede bir yenileme sıklığı vermez.
 
 Otomatik eşleştirmenin mantığı basittir: kayıttaki IP'nin, JSON dosyasındaki CIDR bloklarından birinin içinde olup olmadığına bakılır. Bunu ister bir betikle ister güvenlik duvarı ya da CDN kuralıyla yapın, kaynağın Google'ın kendi dosyası olması gerekir.
 
@@ -100,7 +100,7 @@ Her zaman değil. Google'ın tablosuna göre rate-limited-proxy ile başlayan go
 
 ### IPv6 adresinden gelen istek nasıl doğrulanır?
 
-Aynı adımlarla. Google'ın komut satırı adımları yalnız "erişen IP adresi" der, IPv4 ile IPv6 arasında ayrım yapmaz; yaygın tarayıcılar JSON dosyasında da IPv6 blokları bulunur. IPv6 adreslerinin ters eşlemesi IP6.ARPA alanında tutulur; bunun ayrıntısı DNS yazımızdaki RFC 9499 bölümündedir.
+Aynı adımlarla. Google'ın komut satırı adımları yalnız "erişen IP adresi" der, IPv4 ile IPv6 arasında ayrım yapmaz; yaygın tarayıcılar JSON dosyasında da IPv6 blokları bulunur. IPv6 adreslerinin ters eşlemesi IP6.ARPA alanında tutulur; DNS yazımız bu alanı RFC 9499'a dayanarak kısaca anar.
 
 ## Kaynaklar
 
