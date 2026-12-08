@@ -67,6 +67,9 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [DNS Kayıt Türleri: A, AAAA, CNAME, MX, TXT](https://portzenai.com/blog/dns-kayit-turleri)
 - [Yapay Zekâ Ajanı (AI Agent) Nedir?](https://portzenai.com/blog/yapay-zeka-ajani-agent-nedir)
 - [Erişilebilirlik Denetim Araçları Neyi Yakalar, Neyi Kaçırır?](https://portzenai.com/blog/erisilebilirlik-denetim-araclari)
+- [Google Sayfa Başlığımı Neden Değiştirdi?](https://portzenai.com/blog/google-basligimi-neden-degistirdi)
+- [Google Sonuçlarında Site Adı Nasıl Belirlenir?](https://portzenai.com/blog/site-adi-google-sonuclari)
+- [IndexNow Nedir, Nasıl Kurulur?](https://portzenai.com/blog/indexnow-nedir-nasil-kurulur)
 
 ## Kurumsal
 
