@@ -76,7 +76,7 @@ Belgeye göre zorunlu özellikler `name` (sitenin adı) ve `url` (ana sayfanın 
 
 Belgeye göre ana sayfanızın Google'a açık olması ve robots.txt dosyası, `noindex` ya da oturum açma zorunluluğu ile engellenmemiş olması gerekir. Bu kural, bakım sırasında ana sayfayı geçici olarak giriş ekranının arkasına alan siteleri de kapsar; bu bizim çıkarımımızdır. Google'a göre sayfa, Googlebot'un görebildiği başka bir sayfaya yönlendiriyorsa site adı yönlendirme hedefini yansıtır; bu yüzden alan adı değişikliği gibi işlemlerden sonra hedef sitenin ana sayfasındaki işaretlemenin de doğru olması gerekir.
 
-Site adı başlık bağlantısını da etkileyebilir. Google'ın başlık bağlantıları belgesine göre alan adı düzeyindeki site adlarında, site adı sonuçta zaten gösteriliyorsa Google onu başlık bağlantısından çıkarabilir. Bunu [başlık yazımızda](/blog/google-basligimi-neden-degistirdi) anlattık.
+Site adı başlık bağlantısını da etkileyebilir. Google'ın başlık bağlantıları belgesine göre alan adı düzeyindeki site adlarında, site adı sonuçta zaten gösteriliyorsa Google onu başlık bağlantısından çıkarabilir. Bunu [başlık yazımızda](/blog/google-basligimi-neden-degistirdi) anlattık. Sonuçta site adının yanında görünen küçük simge ise site adı belgesinin kapsamında değildir; onu [favicon yazımızda](/blog/favicon-google-sonuclarinda) ele aldık.
 
 ## Tercih ettiğiniz ad seçilmezse
 
@@ -92,10 +92,6 @@ Google'a göre sistem, yapılandırılmış verideki tercih edilen adı genellik
 Bunlara rağmen ad seçilmezse belge iki seçenek sunar. İlki, alan adınızı küçük harflerle (örneğin `example.com`, `Example.com` değil) alternatif adlar listesine eklemektir; sistem tercih ettiğiniz ad seçilmezse bunu güçlü biçimde değerlendirir. Son çare olarak alan adınızı tercih edilen ad olarak verebilirsiniz; belgeye göre sistem genellikle bunu seçer, ancak Google bunu yalnızca son çare olarak önerir.
 
 ## Sıkça Sorulan Sorular
-
-### Site adı ayarı favicon'u da değiştirir mi?
-
-Bu yazıda kullandığımız site adı belgesi favicon'u kapsamaz; Google favicon için ayrı bir belge yayımlar. Arama sonucundaki küçük simgeyi [favicon yazımızda](/blog/favicon-google-sonuclarinda) ele aldık.
 
 ### İç sayfalarda eski ad görünmeye devam ediyor, neden?
 
