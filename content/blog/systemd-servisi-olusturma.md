@@ -118,7 +118,7 @@ Uygulamanın önüne bir web sunucusu koyacaksanız [Nginx ters vekil yazımıza
 
 Evet, `Type=oneshot` bunun içindir. Kılavuza göre `oneshot` servisleri temiz bir çıkışta hiçbir zaman yeniden başlatılmaz; bu türde `Restart=always` ve `Restart=on-success` reddedilir. systemd.unit kılavuzu birim türleri arasında zamanlayıcıyı (`.timer`) da sayar; betiği belirli aralıklarla çalıştırmak bu yazının kapsamı dışındadır.
 
-### Servis kaç kez yeniden başlatıldı, nasıl anlarım?
+### Servis neden durdu ya da yeniden başladı, nereden bakarım?
 
 systemctl kılavuzuna göre `systemctl status`, birimin çalışma durumu bilgisini ve ardından günlükteki en son kayıtları gösterir. Ayrıntı için `journalctl -u` ile servis mesajlarına bakın; systemd'nin bu birimle ilgili mesajları da bu çıktıda yer alır.
 
