@@ -58,7 +58,7 @@ Belge, görevi elle kurmak için şu satırı verir. Satır `/etc/crontab`'a gü
 SLEEPTIME=$(awk 'BEGIN{srand(); print int(rand()*(3600+1))}'); echo "0 0,12 * * * root sleep $SLEEPTIME && certbot renew -q" | sudo tee -a /etc/crontab > /dev/null
 ```
 
-Belge bu talimatların macOS için geçerli olmadığını ayrıca belirtir. Cron ve systemd zamanlayıcılarının günlüklerini nerede tuttuğunu ve bu günlüklerin diski doldurmaması için ne yapılacağını [logrotate yazımızda](/blog/logrotate-disk-dolmasi) anlattık.
+Belge bu talimatların macOS için geçerli olmadığını ayrıca belirtir. Sunucudaki günlük dosyalarının ve systemd günlüğünün (journal) diski doldurmaması için yapılacakları [logrotate yazımızda](/blog/logrotate-disk-dolmasi) anlattık.
 
 ## Adım 4: Web sunucusu için kancaları ayarlayın
 
