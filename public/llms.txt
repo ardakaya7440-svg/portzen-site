@@ -72,6 +72,18 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [IndexNow Nedir, Nasıl Kurulur?](https://portzenai.com/blog/indexnow-nedir-nasil-kurulur)
 - [Site Haritası (sitemap.xml) Nedir, Nasıl Hazırlanır?](https://portzenai.com/blog/sitemap-xml-nedir-nasil-hazirlanir)
 - [Perplexity ve Bing/Copilot'ta Kaynak Olmak](https://portzenai.com/blog/perplexity-ve-bing-copilot-kaynak-olmak)
+- [DKIM Nedir, Nasıl Etkinleştirilir?](https://portzenai.com/blog/dkim-nedir-nasil-etkinlestirilir)
+- [DMARC Raporu Nasıl Okunur?](https://portzenai.com/blog/dmarc-raporu-nasil-okunur)
+- [E-E-A-T Nedir?](https://portzenai.com/blog/e-e-a-t-nedir)
+- [hreflang Nedir, Nasıl Eklenir?](https://portzenai.com/blog/hreflang-nedir)
+- [Soft 404 Nedir, Nasıl Düzeltilir?](https://portzenai.com/blog/soft-404-nedir)
+- [Product Yapılandırılmış Verisi](https://portzenai.com/blog/product-yapilandirilmis-veri)
+- [Open Graph Nedir?](https://portzenai.com/blog/open-graph-nedir)
+- [ARIA Nedir, Ne Zaman Kullanılır?](https://portzenai.com/blog/aria-nedir)
+- [Hareket Azaltma: prefers-reduced-motion](https://portzenai.com/blog/hareket-azaltma-prefers-reduced-motion)
+- [Idempotency Nedir?](https://portzenai.com/blog/idempotency-nedir)
+- [systemd Servisi Oluşturma](https://portzenai.com/blog/systemd-servisi-olusturma)
+- [Bağlam Penceresi (Context Window) Nedir?](https://portzenai.com/blog/baglam-penceresi-nedir)
 
 ## Kurumsal
 
