@@ -4,7 +4,7 @@ seoTitle: "Perplexity ve Copilot'ta Kaynak Olmak"
 slug: "perplexity-ve-bing-copilot-kaynak-olmak"
 category: "rehber"
 description: "Perplexity ve Bing/Copilot yanıtlarında kaynak gösterilmek için resmî belgeler ne söylüyor: bot erişimi, Bing AI Performance raporu, IndexNow ve sınırlar."
-keywords: ["perplexity'de kaynak olmak", "copilot'ta kaynak gösterilmek", "bing ai performance", "perplexitybot robots.txt", "indexnow nedir"]
+keywords: ["perplexity'de kaynak olmak", "copilot'ta kaynak gösterilmek", "bing ai performance", "perplexitybot robots.txt"]
 publishedAt: "2026-12-01"
 updatedAt: "2026-12-01"
 author: "Arda Kaya"
@@ -108,7 +108,7 @@ Microsoft'un NoArchive ve NoCache yerine getirdiği tercihler bir geçiş sürec
 
 ### IndexNow anahtarı nasıl hazırlanır?
 
-Belgeye göre anahtar en az 8, en çok 128 karakter olmalı. Belge iki doğrulama yolundan birini şöyle tarif ediyor: anahtar dosyasını sitenizin kökünde {anahtar}.txt adıyla barındırmak.
+Belgeye göre anahtar en az 8, en çok 128 karakter olmalı. Belge iki doğrulama yolundan birini şöyle tarif ediyor: anahtar dosyasını sitenizin kökünde {anahtar}.txt adıyla barındırmak. Kurulumun tamamını, toplu gönderimi ve yanıt kodlarını [IndexNow yazımızda](/blog/indexnow-nedir-nasil-kurulur) anlattık.
 
 ### IndexNow'a gönderdiğim adres dizinlendi mi demektir?
 

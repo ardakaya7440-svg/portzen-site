@@ -55,6 +55,21 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [logrotate ile Diskin Loglarla Dolmasını Önleme](https://portzenai.com/blog/logrotate-disk-dolmasi)
 - [Model Context Protocol (MCP) Nedir?](https://portzenai.com/blog/model-context-protocol-nedir)
 - [App Store İnceleme Red Nedenleri](https://portzenai.com/blog/app-store-inceleme-red-nedenleri)
+- [WhatsApp 24 Saat Müşteri Hizmetleri Penceresi Nedir?](https://portzenai.com/blog/whatsapp-24-saat-penceresi)
+- [Let's Encrypt Sertifikalarının Otomatik Yenilenmesi](https://portzenai.com/blog/lets-encrypt-otomatik-yenileme)
+- [Rich Results Test (Zengin Sonuçlar Testi) Kullanımı](https://portzenai.com/blog/rich-results-test-kullanimi)
+- [Search Console URL Denetimi Aracı](https://portzenai.com/blog/search-console-url-denetimi-araci)
+- [robots Meta Etiketi ile X-Robots-Tag Farkı](https://portzenai.com/blog/robots-meta-ile-x-robots-tag-farki)
+- [Yapay Zekâ ile Üretilen İçerik ve Google](https://portzenai.com/blog/yapay-zeka-ile-uretilen-icerik-google)
+- [Chatbot Halüsinasyonu Nedir, Nasıl Azaltılır?](https://portzenai.com/blog/chatbot-halusinasyon-nedir)
+- [Webhook Nedir, Nasıl Çalışır?](https://portzenai.com/blog/webhook-nedir)
+- [WCAG 2.2 Yenilikleri](https://portzenai.com/blog/wcag-2-2-yenilikleri)
+- [DNS Kayıt Türleri: A, AAAA, CNAME, MX, TXT](https://portzenai.com/blog/dns-kayit-turleri)
+- [Yapay Zekâ Ajanı (AI Agent) Nedir?](https://portzenai.com/blog/yapay-zeka-ajani-agent-nedir)
+- [Erişilebilirlik Denetim Araçları Neyi Yakalar, Neyi Kaçırır?](https://portzenai.com/blog/erisilebilirlik-denetim-araclari)
+- [Google Sayfa Başlığımı Neden Değiştirdi?](https://portzenai.com/blog/google-basligimi-neden-degistirdi)
+- [Google Sonuçlarında Site Adı Nasıl Belirlenir?](https://portzenai.com/blog/site-adi-google-sonuclari)
+- [IndexNow Nedir, Nasıl Kurulur?](https://portzenai.com/blog/indexnow-nedir-nasil-kurulur)
 
 ## Kurumsal
 
