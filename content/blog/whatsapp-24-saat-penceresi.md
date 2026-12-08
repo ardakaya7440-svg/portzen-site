@@ -110,7 +110,7 @@ Fiyatlandırma belgesine göre ücretsiz giriş noktası penceresi, tıpkı mü�
 
 ## Kaynaklar
 
-Erişim tarihi: 8 Aralık 2026.
+Erişim tarihi: 8 Aralık 2026; fiyatlandırma belgesi 9 Aralık 2026'da yeniden kontrol edildi.
 
 - [Meta for Developers, Service messages](https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages) (güncelleme 4 Kasım 2026)
 - [Meta for Developers, Pricing on the WhatsApp Business Platform](https://developers.facebook.com/docs/whatsapp/pricing) (güncelleme 2 Aralık 2026)
