@@ -107,7 +107,7 @@ Yerel aramada görünürlüğün tek parçası bu işaretleme değildir; Google 
 
 Evet, LocalBusiness zaten Organization'ın alt türüdür. Google LocalBusiness alanlarına ek olarak Organization alanlarının da izlenmesini önerir. Yani yerel işletme türünü seçip logo gibi kuruluş alanlarını aynı öğeye ekleyebilirsiniz.
 
-### Koordinatları nereden almalıyım, kaç basamak yeterli?
+### Koordinatlarda kaç ondalık basamak yeterli?
 
 Belge `geo.latitude` ve `geo.longitude` için en az 5 ondalık basamak hassasiyet ister; örnekteki değerler 40.761293 ve -73.982294 gibi altı basamaklıdır. Koordinatın işletmenin gerçek konumunu gösterdiğinden emin olun.
 
