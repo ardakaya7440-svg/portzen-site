@@ -36,7 +36,7 @@ RFC 3596'ya göre AAAA, İnternet sınıfına özgü ve tek bir IPv6 adresi sakl
 
 ## CNAME: bir adı başka bir ada yönlendirmek
 
-RFC 1035'e göre CNAME kaydı, sahibi olduğu ad için kanonik ya da asıl adı belirtir ve sahibi olan ad bir takma addır. Örneğin `www.ornek.com` için `ornek.com`'u gösteren bir CNAME, `www`'nin bir takma ad olduğunu söyler; RFC 1035'e göre ad sunucuları bazı durumlarda sorguyu kanonik ad üzerinden yeniden başlatabilir; yani çözümleyici asıl adın kayıtlarına bakarak yanıtı tamamlar.
+RFC 1035'e göre CNAME kaydı, sahibi olduğu ad için kanonik ya da asıl adı belirtir ve sahibi olan ad bir takma addır. Örneğin `www.ornek.com` için `ornek.com`'u gösteren bir CNAME, `www`'nin bir takma ad olduğunu söyler. Aynı belgeye göre ad sunucuları bazı durumlarda sorguyu kanonik ad üzerinden yeniden başlatabilir; yani çözümleyici asıl adın kayıtlarına bakarak yanıtı tamamlar.
 
 CNAME'in en önemli kuralı [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034)'te yazılıdır: bir düğümde CNAME kaydı varsa orada başka veri bulunmamalıdır. RFC'ye göre bu kural, kanonik ad ile takma adlarının verisinin farklı olamamasını ve önbellekteki bir CNAME'in diğer kayıt türleri için yetkili sunucuya sormadan kullanılabilmesini sağlar.
 
@@ -52,7 +52,7 @@ Yani `10 mx1.ornek.com` ve `20 mx2.ornek.com` şeklinde iki MX kaydı varsa, gö
 
 ## TXT: serbest metin ve doğrulama kayıtları
 
-RFC 1035'e göre TXT kayıtları açıklayıcı metin tutmak için kullanılır ve metnin anlamı bulunduğu alana bağlıdır. Belirtime göre TXT verisi bir ya da daha fazla karakter dizisinden oluşur; her dizi bir uzunluk baytı ve ardından gelen karakterlerden oluşur ve uzunluk baytı dahil en fazla 256 bayt olabilir. Uzun bir değer bu yüzden birden fazla diziye bölünerek yazılır.
+TXT kayıtları, RFC 1035'teki tanımıyla açıklayıcı metin tutar; metnin anlamı bulunduğu alana bağlıdır. Belirtime göre TXT verisi bir ya da daha fazla karakter dizisinden oluşur; her dizi bir uzunluk baytı ve ardından gelen karakterlerden oluşur ve uzunluk baytı dahil en fazla 256 bayt olabilir. Uzun bir değer bu yüzden birden fazla diziye bölünerek yazılır.
 
 Bugün TXT kayıtlarının en yaygın kullanımı iki gruptur:
 
@@ -61,7 +61,7 @@ Bugün TXT kayıtlarının en yaygın kullanımı iki gruptur:
 
 ## NS: alan adını hangi sunucular yönetiyor?
 
-RFC 1035'e göre NS kaydı yetkili bir ad sunucusunu belirtir. Alan adınızın kayıtlarını hangi DNS sağlayıcısında düzenlediğinizi NS kayıtları belirler. Alan adını bir sağlayıcıdan aldığınız hâlde DNS'i başka bir sağlayıcıda yönetiyorsanız, NS kayıtları o sağlayıcının sunucularını gösterir; bu durumda diğer kayıtları da orada düzenlemeniz gerekir.
+NS kaydı yetkili bir ad sunucusunu belirtir (RFC 1035). Alan adınızın kayıtlarını hangi DNS sağlayıcısında düzenlediğinizi NS kayıtları belirler. Alan adını bir sağlayıcıdan aldığınız hâlde DNS'i başka bir sağlayıcıda yönetiyorsanız, NS kayıtları o sağlayıcının sunucularını gösterir; bu durumda diğer kayıtları da orada düzenlemeniz gerekir.
 
 Yukarıda değinildiği gibi RFC 2181'e göre NS kaydının değeri de bir takma ad olmamalıdır.
 
