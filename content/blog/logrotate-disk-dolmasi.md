@@ -45,7 +45,7 @@ Araç normalde günlük bir cron işi olarak (systemd kullanılan sistemlerde lo
 
 Diski dolduran tipik ayar hataları kılavuzdaki seçeneklerden okunabilir:
 
-- `rotate` sayısı verilmemiş ya da çok yüksek. Kılavuza göre `rotate count` logun silinmeden ya da e-postayla gönderilmeden önce kaç kez döndürüleceğini belirler; `rotate -1` eski loglar hiç silinmez demektir (yalnız `maxage` etkiler) ve kılavuz bunu dikkatle kullanmayı, performansı ve disk alanını boşa harcayabileceğini yazar.
+- `rotate` sayısı çok yüksek ya da -1. Kılavuza göre `rotate count` logun silinmeden ya da e-postayla gönderilmeden önce kaç kez döndürüleceğini belirler; `rotate 0` eski sürümlerin saklanmadan silinmesi, `rotate -1` ise eski logların hiç silinmemesi demektir (yalnız `maxage` etkiler) ve kılavuz bunu dikkatle kullanmayı, performansı ve disk alanını boşa harcayabileceğini yazar.
 - Sıkıştırma kapalı. `compress` eski log sürümlerini varsayılan olarak gzip ile sıkıştırır; kılavuzdaki örnek yapılandırma bunu genel seçenek olarak en başa koyar.
 - Uygulama eski dosyaya yazmaya devam ediyor. Bazı programlara log dosyasını kapatmaları söylenemez; bu durumda döndürülen dosya büyümeye devam edebilir. Kılavuz bu durum için `copytruncate` ve `delaycompress` seçeneklerini anlatır (aşağıda).
 
