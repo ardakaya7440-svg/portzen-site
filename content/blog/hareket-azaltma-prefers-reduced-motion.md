@@ -36,31 +36,11 @@ W3C'nin [2.3.3 Etkileşimden Kaynaklanan Animasyon](https://www.w3.org/WAI/WCAG2
 
 2.2.2'nin [açıklama belgesine](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) göre kendiliğinden başlayan, beş saniyeden uzun süren ve başka içerikle aynı anda gösterilen hareketli, yanıp sönen ya da kayan bilgi için kullanıcının bunu duraklatabileceği, durdurabileceği ya da gizleyebileceği bir mekanizma olmalıdır; hareket zorunlu bir etkinliğin parçasıysa bu şart aranmaz. Örneğin kendiliğinden dönen bir ana sayfa slaytı bu üç koşulu taşıyorsa ölçütün kapsamındadır. Düzeylerin ne anlama geldiğini [WCAG uygunluk düzeyleri yazımızda](/blog/wcag-uygunluk-duzeyleri) anlattık.
 
-## Sıkça Sorulan Sorular
-
-### Neden beş saniye?
-
-2.2.2 açıklama belgesi bu sınırın gerekçesini de verir: beş saniye, kullanıcının dikkatini çekecek kadar uzun ama kullanıcının sayfayı kullanabilmek için gerekirse dikkat dağıtıcı öğenin bitmesini bekleyebileceği kadar kısa olduğu için seçilmiştir. Belgeye göre hareket eden ya da kendiliğinden güncellenen içerik, durağan metni hızlı okumakta ya da hareketli nesneleri izlemekte zorlanan herkes için engel olabilir ve ekran okuyucular için de sorun çıkarabilir. Özellikle dikkat eksikliği olan kişiler yanıp sönen içeriği dikkat dağıtıcı bulur ve sayfanın diğer bölümlerine odaklanmakta zorlanır.
-
-Kendiliğinden güncellenen içerik için kurallar biraz farklıdır. Belgeye göre hava durumu, haberler ya da borsa verileri gibi kendiliğinden güncellenen bilgide kullanıcıya güncelleme sıklığını kontrol etme seçeneği de sunulabilir ve beş saniye istisnası yoktur, çünkü birkaç saniye güncellenip duran bir içerik pek anlamlı değildir.
+Kendiliğinden güncellenen içerik için kurallar biraz farklıdır. 2.2.2 açıklama belgesine göre hava durumu, haberler ya da borsa verileri gibi kendiliğinden güncellenen bilgide kullanıcıya güncelleme sıklığını kontrol etme seçeneği de sunulabilir ve beş saniye istisnası yoktur, çünkü birkaç saniye güncellenip duran bir içerik pek anlamlı değildir.
 
 Duraklatılan içeriğin nasıl devam edeceği de içeriğe bağlıdır. Belgeye göre kaldığı yerden devam etmek, okumak için duraklatmak isteyen kullanıcılar için en iyisidir. Hava durumu radarı ya da açık artırma sayacı gibi gerçek zamanlı bilgide ise duraklatma sonrasında güncel duruma atlamak daha doğrudur; aksi halde yanıltıcı bilgi gösterilir.
 
-### "Zorunlu animasyon" ne demek?
-
-WCAG'nin tanımına göre zorunlu, kaldırıldığında içeriğin bilgisini ya da işlevini temelden değiştirecek ve bu bilgi ya da işlevin uygun başka bir yolla sağlanamayacağı durumdur. 2.3.3 açıklama belgesinin örneklerinden biri, kullanıcının hazırladığı animasyonu önizlemesi gereken bir animasyon düzenleme aracıdır.
-
-### Kullanıcı bu ayarı nereden açar?
-
-MDN'nin listesine göre:
-
-- Windows 11: Ayarlar > Erişilebilirlik > Görsel efektler > Animasyon efektleri.
-- macOS 15 (Sequoia) ve öncesi: Sistem Ayarları > Erişilebilirlik > Ekran > Hareketi azalt.
-- macOS Tahoe ve sonrası: Sistem Ayarları > Erişilebilirlik > Hareket > Hareketi azalt.
-- iOS: Ayarlar > Erişilebilirlik > Hareket.
-- Android 9 ve sonrası: Ayarlar > Erişilebilirlik > Animasyonları kaldır.
-
-Menü adları cihazın diline göre farklı görünebilir; yukarıdaki Türkçe karşılıklar bizim çevirimizdir.
+## Nasıl uygulanır?
 
 ### Medya sorgusu hangi değerleri alır?
 
@@ -102,10 +82,6 @@ W3C'nin C39 tekniği iki yol gösterir. Birincisi, hareketi normal biçimde tan�
 
 İkinci yaklaşımda yeni eklenen bir animasyonu azaltma kuralına eklemeyi unutma riski yoktur, çünkü hareket varsayılan olarak kapalıdır. Bu, iki yolu karşılaştırarak vardığımız bir değerlendirmedir; C39 iki yolu da geçerli sayar.
 
-### Animasyonu tamamen kapatmak zorunda mıyım?
-
-Hayır. MDN'nin tanımına göre ayar, hareketin kaldırılmasını, azaltılmasını ya da başka bir şeyle değiştirilmesini tercih eden bir arayüzü ifade eder. MDN'nin örneğinde büyüyüp küçülen bir animasyon, azaltma tercihinde daha yavaş bir solma (dissolve) animasyonuyla değiştirilir.
-
 ### JavaScript ile çalışan animasyonlar ne olacak?
 
 CSS medya sorgusu yalnızca CSS ile tanımlanan animasyonları etkiler. W3C'nin SCR40 tekniğine göre JavaScript tarafında aynı sorgu `window.matchMedia` ile değerlendirilir ve sonuca göre animasyon çalıştırılır ya da çalıştırılmaz:
@@ -123,10 +99,6 @@ if (hareketSerbest.matches) {
 
 SCR40'a göre amaç, işletim sistemi ya da tarayıcı tercihine göre JavaScript ile çalışan animasyonları seçici olarak açıp kapatarak kullanıcının tetikleyicilerden kaçınmasını sağlamaktır.
 
-### Kaydırmanın kendisi de sorun mu?
-
-Hayır. 2.3.3 açıklama belgesine göre yeni içeriği görünüm alanına getirmek kaydırmanın zorunlu bir parçasıdır ve bu hareketi kullanıcı kontrol ettiği için izin verilir. Sorun, kaydırmaya eklenen zorunlu olmayan animasyonlardır. Belge bunun için iki örnek verir: dikey kaydırma sırasında dekoratif öğelerin yatay hareket ettiği bir parallaks sitede, her sayfanın üstünde gereksiz animasyonları site genelinde kapatan bir denetim bulunması; yeni içerik yüklenirken gösterilen sayfa çevirme animasyonunun `prefers-reduced-motion` sorgusuna uyması.
-
 ### Medya sorgusu dışında başka çözüm var mı?
 
 2.3.3 açıklama belgesi üç yoldan birinin seçilebileceğini yazar: gereksiz animasyon kullanmamak, kullanıcının etkileşimden kaynaklanan zorunlu olmayan animasyonları kapatabileceği bir denetim sunmak ya da tarayıcının veya işletim sisteminin hareketi azaltma özelliğinden yararlanmak. C39 ve SCR40 de WCAG'yi karşılamanın örnek yollarıdır, zorunlu değildir; belgelerin kendi notuna göre içerik bu tekniklerin hiçbirini kullanmadan da WCAG'nin gereklerini karşılayabilir.
@@ -140,6 +112,36 @@ C39 ve SCR40'ın test adımları aynıdır. Kullanıcı etkileşimiyle hareket a
 3. Hareket animasyonunun bastırıldığını kontrol edin.
 
 MDN, Firefox'ta işletim sistemi ayarını değiştirmeden test etmek için de bir yol yazar: `about:config` sayfasında `ui.prefersReducedMotion` adlı bir sayı tercihi ekleyip değerini 1 yapmak. Belgeye göre değişiklik hemen etkili olur. Otomatik erişilebilirlik araçlarının neleri yakaladığını [denetim araçları yazımızda](/blog/erisilebilirlik-denetim-araclari) anlattık; genel bir başlangıç için [erişilebilir web sitesi kontrol listemize](/blog/erisilebilir-web-sitesi-kontrol-listesi) bakabilirsiniz.
+
+## Sıkça Sorulan Sorular
+
+### Neden beş saniye?
+
+2.2.2 açıklama belgesi bu sınırın gerekçesini de verir: beş saniye, kullanıcının dikkatini çekecek kadar uzun ama kullanıcının sayfayı kullanabilmek için gerekirse dikkat dağıtıcı öğenin bitmesini bekleyebileceği kadar kısa olduğu için seçilmiştir. Belgeye göre hareket eden ya da kendiliğinden güncellenen içerik, durağan metni hızlı okumakta ya da hareketli nesneleri izlemekte zorlanan herkes için engel olabilir ve ekran okuyucular için de sorun çıkarabilir. Özellikle dikkat eksikliği olan kişiler yanıp sönen içeriği dikkat dağıtıcı bulur ve sayfanın diğer bölümlerine odaklanmakta zorlanır.
+
+### "Zorunlu animasyon" ne demek?
+
+WCAG'nin tanımına göre zorunlu, kaldırıldığında içeriğin bilgisini ya da işlevini temelden değiştirecek ve bu bilgi ya da işlevin uygun başka bir yolla sağlanamayacağı durumdur. 2.3.3 açıklama belgesinin örneklerinden biri, kullanıcının hazırladığı animasyonu önizlemesi gereken bir animasyon düzenleme aracıdır.
+
+### Kullanıcı bu ayarı nereden açar?
+
+MDN'nin listesine göre:
+
+- Windows 11: Ayarlar > Erişilebilirlik > Görsel efektler > Animasyon efektleri.
+- macOS 15 (Sequoia) ve öncesi: Sistem Ayarları > Erişilebilirlik > Ekran > Hareketi azalt.
+- macOS Tahoe ve sonrası: Sistem Ayarları > Erişilebilirlik > Hareket > Hareketi azalt.
+- iOS: Ayarlar > Erişilebilirlik > Hareket.
+- Android 9 ve sonrası: Ayarlar > Erişilebilirlik > Animasyonları kaldır.
+
+Menü adları cihazın diline göre farklı görünebilir; yukarıdaki Türkçe karşılıklar bizim çevirimizdir.
+
+### Animasyonu tamamen kapatmak zorunda mıyım?
+
+Hayır. MDN'nin tanımına göre ayar, hareketin kaldırılmasını, azaltılmasını ya da başka bir şeyle değiştirilmesini tercih eden bir arayüzü ifade eder. MDN'nin örneğinde büyüyüp küçülen bir animasyon, azaltma tercihinde daha yavaş bir solma (dissolve) animasyonuyla değiştirilir.
+
+### Kaydırmanın kendisi de sorun mu?
+
+Hayır. 2.3.3 açıklama belgesine göre yeni içeriği görünüm alanına getirmek kaydırmanın zorunlu bir parçasıdır ve bu hareketi kullanıcı kontrol ettiği için izin verilir. Sorun, kaydırmaya eklenen zorunlu olmayan animasyonlardır. Belge bunun için iki örnek verir: dikey kaydırma sırasında dekoratif öğelerin yatay hareket ettiği bir parallaks sitede, her sayfanın üstünde gereksiz animasyonları site genelinde kapatan bir denetim bulunması; yeni içerik yüklenirken gösterilen sayfa çevirme animasyonunun `prefers-reduced-motion` sorgusuna uyması.
 
 ## Kaynaklar
 
