@@ -56,6 +56,7 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [Model Context Protocol (MCP) Nedir?](https://portzenai.com/blog/model-context-protocol-nedir)
 - [App Store İnceleme Red Nedenleri](https://portzenai.com/blog/app-store-inceleme-red-nedenleri)
 - [WhatsApp 24 Saat Müşteri Hizmetleri Penceresi Nedir?](https://portzenai.com/blog/whatsapp-24-saat-penceresi)
+- [WhatsApp Business mı, WhatsApp Business API mı? Tam Karşılaştırma](https://portzenai.com/blog/whatsapp-business-vs-api-karsilastirma)
 - [Let's Encrypt Sertifikalarının Otomatik Yenilenmesi](https://portzenai.com/blog/lets-encrypt-otomatik-yenileme)
 - [Rich Results Test (Zengin Sonuçlar Testi) Kullanımı](https://portzenai.com/blog/rich-results-test-kullanimi)
 - [Search Console URL Denetimi Aracı](https://portzenai.com/blog/search-console-url-denetimi-araci)
