@@ -6,7 +6,7 @@ category: "otomasyon"
 description: "WhatsApp Business Platform'da 24 saatlik müşteri hizmetleri penceresi ne zaman açılır, sıfırlanır ve kapanır; pencere dışında şablon mesaj neden gerekir."
 keywords: ["whatsapp 24 saat penceresi", "whatsapp müşteri hizmetleri penceresi", "whatsapp şablon mesaj ne zaman gerekir", "whatsapp business api serbest mesaj", "free entry point penceresi"]
 publishedAt: "2026-12-08"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-09"
 author: "Arda Kaya"
 relatedServices: ["ai-bot", "otomasyon"]
 ---
@@ -77,8 +77,8 @@ Pencere ücreti şu üç noktada etkiler:
 
 | Durum | Belgedeki kural |
 |---|---|
-| Pencere içinde gönderilen yardımcı şablonlar | 1 Temmuz 2025'ten bu yana ücretsiz |
-| Hizmet mesajları | Her işletme telefon numarası için ayda ilk 1.000 hizmet mesajı ücretsiz; hak devretmez, her ay sıfırlanır |
+| Pencere içinde gönderilen yardımcı şablonlar | 1 Temmuz 2025'te ücretsiz hale gelmişti; Meta 1 Ekim 2026'dan itibaren bunları yeniden mesaj başına ücretlendiriyor |
+| Hizmet mesajları | 1 Ekim 2026'dan itibaren yeniden ücretli; her işletme telefon numarası için ayda ilk 1.000 hizmet mesajı ücretsiz, ücret 1.001. mesajdan başlar; hak devretmez, her ay sıfırlanır |
 | Tıklayınca WhatsApp'a giden reklamdan (CTWA) gelen kullanıcıya pencere içinde yanıt | Yanıt ücretlendirilmez ve en fazla 7 gün açık kalabilen ücretsiz giriş noktası (free entry point) penceresini başlatır; bu sürede pazarlama, yardımcı, kimlik doğrulama ve hizmet mesajları ücretlendirilmez |
 
 Ücretsiz giriş noktası penceresi için belge iki koşul daha yazar: kullanıcının mesajı Android ya da iOS uygulamasından gelmelidir, masaüstü ve web uygulamaları desteklenmez. Ayrıca Meta Business Agent ile üretilen mesajlar bu pencerede de ücretlendirilir.
@@ -110,7 +110,7 @@ Fiyatlandırma belgesine göre ücretsiz giriş noktası penceresi, tıpkı mü�
 
 ## Kaynaklar
 
-Erişim tarihi: 8 Aralık 2026.
+Erişim tarihi: 8 Aralık 2026; fiyatlandırma belgesi 9 Aralık 2026'da yeniden kontrol edildi.
 
 - [Meta for Developers, Service messages](https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages) (güncelleme 4 Kasım 2026)
 - [Meta for Developers, Pricing on the WhatsApp Business Platform](https://developers.facebook.com/docs/whatsapp/pricing) (güncelleme 2 Aralık 2026)

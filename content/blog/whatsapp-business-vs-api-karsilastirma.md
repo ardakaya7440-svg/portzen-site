@@ -5,6 +5,7 @@ category: "karsilastirma"
 description: "WhatsApp Business uygulaması ile WhatsApp Business API farkları. KOBİ için fiyat, özellik, otomasyon ve karar matrisi içeren tam rehber."
 keywords: ["whatsapp business vs api", "whatsapp api farkı", "whatsapp business api kobi", "whatsapp api fiyat", "whatsapp otomasyon"]
 publishedAt: "2026-06-23"
+updatedAt: "2026-12-09"
 author: "Arda Kaya"
 readingTime: "11 dakika"
 relatedServices: ["ai-bot"]
@@ -49,7 +50,7 @@ API tarafında karşılığında bir fiyat ödeniyor ve teknik kurulum gerekiyor
 | Özellik | WhatsApp Business Uygulaması | WhatsApp Business API |
 |---|---|---|
 | **Kurulum** | 5 dakika, telefondan | 2-7 gün, BSP üzerinden |
-| **Lisans ücreti** | Ücretsiz | Konuşma bazlı (₺0.65-2.50 arası) |
+| **Lisans ücreti** | Ücretsiz | Mesaj başına (1 Temmuz 2025'ten beri); ücret mesaj kategorisine ve alıcının ülke koduna göre değişir |
 | **Eşzamanlı kullanıcı** | 1 telefon + 4 cihaz | Sınırsız (panel üzerinden) |
 | **Yeşil/mavi tik** | Sınırlı (yeşil tik şartlı) | Resmi başvuruyla mavi tik |
 | **Toplu mesaj** | Broadcast list (256 kişi) | Şablonlu kampanya (sınırsız) |
@@ -60,7 +61,7 @@ API tarafında karşılığında bir fiyat ödeniyor ve teknik kurulum gerekiyor
 | **Şablon mesaj onayı** | Gerekmez | Meta onayı gerekir (24-48 saat) |
 | **KVKK uyumu** | İşletme sorumluluğu | BSP destekli, sözleşmeli |
 | **Teknik gereksinim** | Sıfır | Orta-yüksek (BSP yönetirse düşer) |
-| **Aylık sabit maliyet** | 0 ₺ | BSP paketine göre ₺1.500-15.000 |
+| **Aylık sabit maliyet** | Yok | BSP kullanılıyorsa sağlayıcının paket ücreti; tutar sağlayıcıya göre değişir |
 | **Numara değiştirme** | Kolay | Karmaşık, transfer süreci var |
 
 Bu tabloyu okurken dikkat: "API mutlaka daha iyi" diye bir okuma çıkmasın. Uygulama günde 30 mesaj alan bir butik için yeterliyken, API günde 500 mesajla boğuşan bir e-ticaret için kurtarıcıdır. Doğru sorgu, sizin hacminize ve hedefinize bakmak.
@@ -94,14 +95,18 @@ Karşılaştırmayı sadece "ne kadar ödüyorum" üzerinden yapmak yanıltıcı
 
 ### Para (Aylık Toplam Maliyet)
 
-| Hacim | WhatsApp Business (Uygulama) | WhatsApp Business API (BSP üzerinden) |
-|---|---|---|
-| Aylık 500 mesaj | 0 ₺ | ~ 1.500 ₺ (panel + konuşma) |
-| Aylık 2.500 mesaj | 0 ₺ (yetişiyorsa) | ~ 3.500 ₺ |
-| Aylık 10.000 mesaj | Yetişmez | ~ 8.500 ₺ |
-| Aylık 50.000 mesaj | Mümkün değil | ~ 25.000 ₺ |
+Bu bölüm 9 Aralık 2026'da Meta'nın [resmî fiyatlandırma belgesine](https://developers.facebook.com/docs/whatsapp/pricing) göre güncellendi. Önceki sürümdeki konuşma bazlı tahmini tutarlar artık geçerli olmadığı için kaldırıldı.
 
-Uygulama tarafında para 0 ₺ ama 10.000 mesaja insan eliyle yetişmek için en az 3 tam zamanlı temsilci tutmanız gerekir. Üç temsilcinin aylık maaşı 75.000 ₺'yi geçer. Yani "ücretsiz" görünen seçenek, hacim büyüdüğünde aslında çok daha pahalı.
+Uygulama tarafında Meta'ya ödenen bir mesaj ücreti yoktur. API tarafında ise belgeye göre:
+
+- Meta 1 Temmuz 2025'te konuşma bazlı fiyatlandırmadan mesaj başına fiyatlandırmaya geçti. Ücret yalnızca işletmeden kullanıcıya giden ve teslim edilen mesajlar için alınır; kullanıcıdan işletmeye gelen mesajlar ücretlendirilmez.
+- Ücret iki etkene göre değişir: mesaj kategorisi (pazarlama, yardımcı, kimlik doğrulama, hizmet) ve alıcının telefon numarasındaki ülke kodu.
+- 1 Ekim 2026'dan itibaren hizmet mesajları ve müşteri hizmetleri penceresi içinde gönderilen yardımcı mesajlar yeniden ücretlidir. Her işletme telefon numarası için ayda ilk 1.000 hizmet mesajı ücretsizdir.
+- Tıklayınca WhatsApp'a giden bir reklamdan gelen kullanıcıya pencere içinde verilen yanıt, en fazla 7 gün açık kalabilen ücretsiz giriş noktası penceresini başlatır; bu sürede pazarlama, yardımcı, kimlik doğrulama ve hizmet mesajları ücretlendirilmez.
+
+Güncel tutarlar Meta'nın aynı sayfadaki ülke ve kategori tablolarında yayımlanır; BSP kullanıyorsanız sağlayıcının kendi panel ücreti bunun üzerine eklenir. Pencere kurallarını [WhatsApp 24 saat penceresi yazımızda](/blog/whatsapp-24-saat-penceresi) anlattık.
+
+Para tek ölçüt değildir: uygulamada mesaj ücreti olmasa da yüksek hacimde her mesaja insan eliyle yanıt vermek ekip zamanı gerektirir.
 
 ### Zaman (Mesaj Başına Cevap Süresi)
 
@@ -121,7 +126,7 @@ Yurt dışı kaynaklardan okuduğunuz pek çok rehber Türkiye'deki gerçekleri 
 
 **KVKK ve aydınlatma metni:** WhatsApp üzerinden müşteriyle iletişim kuruyorsanız, özellikle pazarlama mesajı atıyorsanız, açık rıza ve aydınlatma metni şart. API üzerinden çalışırken bu süreç daha disipline edilir, BSP sözleşmesinde veri işleme şartları net yazılır. Uygulama tarafında ise süreç işletme sahibinin omuzlarındadır ve denetlemede sıkıntı çıkabilir.
 
-**Faturalandırma ve gider yazma:** WhatsApp Business uygulamasının lisansı ücretsiz olduğu için herhangi bir gider kalemi yok. API tarafında BSP size aylık TL faturalı ödeme yapma imkânı sunar; muhasebeniz için bu çok daha temiz. Doğrudan Meta üzerinden API kullanırsanız ödeme USD ile yapılır, dövizle gider yazma karmaşıklığı çıkar.
+**Faturalandırma ve gider yazma:** WhatsApp Business uygulamasının lisansı ücretsiz olduğu için herhangi bir gider kalemi yok. API tarafında BSP'ler genellikle aylık TL faturalı ödeme imkânı sunar; bunu seçeceğiniz sağlayıcıyla teyit edin. Doğrudan Meta üzerinden API kullanırsanız Meta'nın fiyatlandırma belgesine göre platformda etkin olan 16 para birimi arasında Türk lirası yoktur; ödeme USD ya da EUR gibi bir dövizle yapılır ve para birimi mesajlaşma hesabı oluşturulurken seçilir, sonradan değiştirilemez. Bu da dövizle gider yazma karmaşıklığı çıkarır.
 
 **Mavi tik kurumsal onay süreci:** API üzerinden yeşil ya da mavi tikli "Resmi İşletme" hesabı başvurusu yapılabiliyor. Bu, müşteride güven artırıyor. Uygulamada bu mümkün ama şart çok daha sıkı. Mavi tik müşteri dönüşüm oranını yüzde on beşe varan oranda etkiliyor.
 
@@ -148,7 +153,7 @@ Hayır, numaranızı API'ye taşıyabilirsiniz. Ancak bu süreçte numaranın Wh
 Hayır. Uygulamadaki "otomatik karşılama" yalnızca önceden yazdığınız sabit metni gönderir. Gelen mesajı anlayıp uygun cevap üretme, sadece API üzerinde AI chatbot ile mümkün.
 
 **API ile gönderilen her mesaj ücretli mi?**
-Tek tek mesaj değil, 24 saatlik "konuşma" bazında ücretlendirilir. Müşteri size yazdıktan sonra 24 saat boyunca cevap vermeniz tek konuşma sayılır. Pazarlama mesajları (şablon) daha pahalıdır, hizmet ve doğrulama mesajları daha ucuzdur. Detaylı fiyatlar [WhatsApp chatbot fiyat sayfamızda](/whatsapp-chatbot-fiyat).
+Meta 1 Temmuz 2025'ten beri mesaj başına ücretlendirir: işletmeden kullanıcıya teslim edilen her mesaj, kategorisine ve alıcının ülkesine göre ücretlendirilir. Kullanıcıdan gelen mesajlar ücretsizdir. 1 Ekim 2026'dan itibaren hizmet mesajlarında ayda ilk 1.000 mesaj ücretsizdir; sonrası ücretlidir. Detaylı fiyatlar [WhatsApp chatbot fiyat sayfamızda](/whatsapp-chatbot-fiyat).
 
 **BSP olmadan API'yi tek başıma kurabilir miyim?**
 Teknik olarak mümkün (Meta Cloud API). Ancak Türkiye'den fatura, KVKK uyumu, sürekli destek ve şablon onay süreci için BSP kullanmak çok daha pratiktir.
@@ -164,7 +169,7 @@ Sıralama olarak: e-ticaret, kargo/lojistik, klinik ve güzellik merkezleri, eml
 
 ## PORTZEN ile Doğru Seçimi Yapmak
 
-WhatsApp Business uygulaması ile API arasındaki karar, basit bir "hangisi daha iyi" sorusu değil. İşletmenizin mesaj hacmi, ekip büyüklüğü, otomasyon ihtiyacı ve büyüme planına göre cevap değişiyor. Yanlış zamanda API'ye geçmek aylık 3.500 ₺'lik gereksiz bir gider, doğru zamanda geçmemek ise kaçırılan müşteri ve yorgun ekip demek.
+WhatsApp Business uygulaması ile API arasındaki karar, basit bir "hangisi daha iyi" sorusu değil. İşletmenizin mesaj hacmi, ekip büyüklüğü, otomasyon ihtiyacı ve büyüme planına göre cevap değişiyor. Yanlış zamanda API'ye geçmek gereksiz bir aylık gider, doğru zamanda geçmemek ise kaçırılan müşteri ve yorgun ekip demek.
 
 PORTZEN olarak İzmir merkezli, 5-50 kişilik KOBİ'lerle çalışan bir ajansız. WhatsApp tarafında size üç adımda destek oluyoruz:
 

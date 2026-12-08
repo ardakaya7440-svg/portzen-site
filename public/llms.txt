@@ -56,6 +56,7 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [Model Context Protocol (MCP) Nedir?](https://portzenai.com/blog/model-context-protocol-nedir)
 - [App Store İnceleme Red Nedenleri](https://portzenai.com/blog/app-store-inceleme-red-nedenleri)
 - [WhatsApp 24 Saat Müşteri Hizmetleri Penceresi Nedir?](https://portzenai.com/blog/whatsapp-24-saat-penceresi)
+- [WhatsApp Business mı, WhatsApp Business API mı? Tam Karşılaştırma](https://portzenai.com/blog/whatsapp-business-vs-api-karsilastirma)
 - [Let's Encrypt Sertifikalarının Otomatik Yenilenmesi](https://portzenai.com/blog/lets-encrypt-otomatik-yenileme)
 - [Rich Results Test (Zengin Sonuçlar Testi) Kullanımı](https://portzenai.com/blog/rich-results-test-kullanimi)
 - [Search Console URL Denetimi Aracı](https://portzenai.com/blog/search-console-url-denetimi-araci)
@@ -70,6 +71,20 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [Google Sayfa Başlığımı Neden Değiştirdi?](https://portzenai.com/blog/google-basligimi-neden-degistirdi)
 - [Google Sonuçlarında Site Adı Nasıl Belirlenir?](https://portzenai.com/blog/site-adi-google-sonuclari)
 - [IndexNow Nedir, Nasıl Kurulur?](https://portzenai.com/blog/indexnow-nedir-nasil-kurulur)
+- [Site Haritası (sitemap.xml) Nedir, Nasıl Hazırlanır?](https://portzenai.com/blog/sitemap-xml-nedir-nasil-hazirlanir)
+- [Perplexity ve Bing/Copilot'ta Kaynak Olmak](https://portzenai.com/blog/perplexity-ve-bing-copilot-kaynak-olmak)
+- [DKIM Nedir, Nasıl Etkinleştirilir?](https://portzenai.com/blog/dkim-nedir-nasil-etkinlestirilir)
+- [DMARC Raporu Nasıl Okunur?](https://portzenai.com/blog/dmarc-raporu-nasil-okunur)
+- [E-E-A-T Nedir?](https://portzenai.com/blog/e-e-a-t-nedir)
+- [hreflang Nedir, Nasıl Eklenir?](https://portzenai.com/blog/hreflang-nedir)
+- [Soft 404 Nedir, Nasıl Düzeltilir?](https://portzenai.com/blog/soft-404-nedir)
+- [Product Yapılandırılmış Verisi](https://portzenai.com/blog/product-yapilandirilmis-veri)
+- [Open Graph Nedir?](https://portzenai.com/blog/open-graph-nedir)
+- [ARIA Nedir, Ne Zaman Kullanılır?](https://portzenai.com/blog/aria-nedir)
+- [Hareket Azaltma: prefers-reduced-motion](https://portzenai.com/blog/hareket-azaltma-prefers-reduced-motion)
+- [Idempotency Nedir?](https://portzenai.com/blog/idempotency-nedir)
+- [systemd Servisi Oluşturma](https://portzenai.com/blog/systemd-servisi-olusturma)
+- [Bağlam Penceresi (Context Window) Nedir?](https://portzenai.com/blog/baglam-penceresi-nedir)
 
 ## Kurumsal
 

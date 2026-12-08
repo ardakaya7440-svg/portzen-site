@@ -5,6 +5,7 @@ category: "rehber"
 description: "WhatsApp toplu mesaj gönderme yasal mı? KVKK ve WhatsApp Business Policy uyumlu opt-in, API ve BSP seçimi, şablon onayı ve ban riskleri için adım adım rehber."
 keywords: ["whatsapp toplu mesaj", "whatsapp api toplu gönderim", "whatsapp business kvkk", "whatsapp broadcast", "whatsapp bsp", "whatsapp şablon onayı", "whatsapp toplu sms yasal mı"]
 publishedAt: "2026-06-23"
+updatedAt: "2026-12-09"
 author: "Arda Kaya"
 readingTime: "13 dakika"
 relatedServices: ["whatsapp-ai-asistani"]
@@ -15,7 +16,7 @@ ogImage: "/blog/og/whatsapp-toplu-mesaj-yasal-otomasyon.png"
 
 WhatsApp toplu mesaj gönderimi, KOBİ'ler için en yüksek dönüşümü getiren kanal olmaya devam ediyor. SMS'in açılma oranı %20, e-postanın %18 iken, WhatsApp mesajlarının açılma oranı %98, ilk saatte yanıt oranı %45 seviyesinde. Bu yüzden butiklerden e-ticaret sitelerine, kliniklerden emlak ofislerine kadar her sektör WhatsApp'tan toplu mesaj göndermek istiyor. Sorun şu: yanlış yolla göndermek hem işletmenizi kalıcı bana mahkum ediyor hem de KVKK denetimlerinde 50.000 TL'den başlayan idari para cezası getiriyor.
 
-Bu rehberde, WhatsApp toplu mesaj göndermenin yasal yollarını, hangi yöntemde ne kadar maliyet çıktığını, WhatsApp Business App ile Business API arasındaki farkları, BSP (Business Solution Provider) seçim kriterlerini, şablon onayı sürecini, conversation pricing modelini, KVKK uyumu için opt-in alma yöntemlerini ve kesinlikle yapılmaması gereken ban riskli uygulamaları detaylı anlatıyoruz. Bu sistem doğru kurulduğunda butik bir mağaza bile kampanyalarını açık rızası alınmış kişilere, Meta onaylı şablonlarla ve ölçülebilir biçimde gönderebilir. Kurulum süresi büyük ölçüde Meta'nın doğrulama ve şablon onaylarına bağlıdır; uzun vadede sürdürülebilir tek yol budur. Bu rehberle başlayalım.
+Bu rehberde, WhatsApp toplu mesaj göndermenin yasal yollarını, hangi yöntemde ne kadar maliyet çıktığını, WhatsApp Business App ile Business API arasındaki farkları, BSP (Business Solution Provider) seçim kriterlerini, şablon onayı sürecini, mesaj başına fiyatlandırma modelini, KVKK uyumu için opt-in alma yöntemlerini ve kesinlikle yapılmaması gereken ban riskli uygulamaları detaylı anlatıyoruz. Bu sistem doğru kurulduğunda butik bir mağaza bile kampanyalarını açık rızası alınmış kişilere, Meta onaylı şablonlarla ve ölçülebilir biçimde gönderebilir. Kurulum süresi büyük ölçüde Meta'nın doğrulama ve şablon onaylarına bağlıdır; uzun vadede sürdürülebilir tek yol budur. Bu rehberle başlayalım.
 
 ## WhatsApp Toplu Mesaj Yasal Mıdır, Yasak Mıdır?
 
@@ -38,7 +39,7 @@ WhatsApp, ticari hesapların uyması gereken üç temel kural koyar:
 
 - Kullanıcı onayı (opt-in) almadan ilk mesaj atılamaz
 - Belirli kategoriler (kumar, silah, alkol, sigara, yetişkin içerik) tamamen yasak
-- "Marketing", "Utility" ve "Authentication" olmak üzere üç tür konuşma vardır, her birinin fiyatı ve kuralı farklı
+- Meta mesajları dört kategoride ücretlendirir: pazarlama (Marketing), yardımcı (Utility), kimlik doğrulama (Authentication) ve hizmet (Service); her birinin fiyatı ve kuralı farklıdır
 
 Bu kurallara aykırı davranmak hesabınızın çağrı merkezi yapılan onay süreçlerinde bile kalıcı şekilde reddedilmesine yol açar.
 
@@ -82,7 +83,7 @@ WhatsApp API'ye direkt erişim sağlamak teknik olarak mümkündür ancak süre�
 
 sağlar. Türkiye'de aktif BSP'ler arasında Twilio, Infobip, MessageBird, 360dialog, Wati, Interakt, Karix gibi global oyuncular ve yerel olarak bazı operatör destekli çözümler var. Seçim kriterleri:
 
-- Mesaj fiyatlandırma şeffaflığı (conversation başına TL)
+- Mesaj fiyatlandırma şeffaflığı (Meta ücreti ile sağlayıcı ücretinin ayrı gösterilmesi)
 - Şablon onay hızı (1-24 saat ideal)
 - Türkçe destek (e-posta, panel, dokümantasyon)
 - API limitleri ve ek özellikler (chatbot, AI, CRM entegrasyonu)
@@ -160,20 +161,16 @@ Geçerli opt-in alma yöntemleri:
 
 [KVKK müşteri verisi rehberi](/blog/kvkk-musteri-verisi-rehberi) yazımız opt-in formu örneklerini ve aydınlatma metni şablonlarını detaylı içeriyor.
 
-## Adım 7: Conversation Pricing'i Anlayın ve Bütçeleyin (15 dakika)
+## Adım 7: Mesaj Başına Fiyatlandırmayı Anlayın ve Bütçeleyin (15 dakika)
 
-WhatsApp Haziran 2023'ten itibaren "konuşma bazlı" fiyatlandırmaya geçti. Her "conversation" 24 saatlik bir pencere açar. Bu pencerede sınırsız mesaj gönderebilirsiniz; pencere kapanınca yeni conversation başlar.
+Bu bölüm 9 Aralık 2026'da Meta'nın [resmî fiyatlandırma belgesine](https://developers.facebook.com/docs/whatsapp/pricing) göre güncellendi. Önceki sürümdeki konuşma bazlı fiyatlar ve TL hesapları artık geçerli olmadığı için kaldırıldı.
 
-Türkiye fiyatları (BSP kar marjı hariç, Meta listesi):
+- Meta 1 Temmuz 2025'te konuşma bazlı fiyatlandırmadan mesaj başına fiyatlandırmaya geçti. Ücret yalnızca işletmeden kullanıcıya giden ve teslim edilen mesajlar için alınır; kullanıcıdan işletmeye gelen mesajlar ücretlendirilmez.
+- Ücret iki etkene göre değişir: mesaj kategorisi (pazarlama, yardımcı, kimlik doğrulama, hizmet) ve alıcının telefon numarasındaki ülke kodu. Güncel tutarlar Meta'nın aynı sayfadaki ülke ve kategori tablolarında yayımlanır.
+- 1 Ekim 2026'dan itibaren hizmet mesajları ve müşteri hizmetleri penceresi içinde gönderilen yardımcı mesajlar yeniden ücretlidir. Her işletme telefon numarası için ayda ilk 1.000 hizmet mesajı ücretsizdir; hak devretmez, her ay sıfırlanır.
+- Tıklayınca WhatsApp'a giden bir reklamdan gelen kullanıcıya pencere içinde verilen yanıt, en fazla 7 gün açık kalabilen ücretsiz giriş noktası penceresini başlatır; bu sürede pazarlama, yardımcı, kimlik doğrulama ve hizmet mesajları ücretlendirilmez.
 
-- Marketing conversation: 0.0735 USD (yaklaşık 2.40 TL)
-- Utility conversation: 0.0316 USD (yaklaşık 1.05 TL)
-- Authentication conversation: 0.0354 USD (yaklaşık 1.15 TL)
-- Service conversation (kullanıcı başlattıysa): Ücretsiz, 1.000 adete kadar/ay
-
-Aylık 5.000 marketing conversation = 5.000 x 2.40 = 12.000 TL Meta ücreti + BSP marjı (genelde %15-30 ekstra) = 14.000-16.000 TL.
-
-Service conversation (kullanıcı sizinle iletişim başlattığında) ücretsiz olduğu için, müşterinin kendisinin yazdığı konuşmaları doğru bir asistan sistemiyle karşılamak mesaj bütçenizi düşürmeye yardımcı olur. [WhatsApp chatbot fiyat](/whatsapp-chatbot-fiyat) sayfamızda gerçek senaryolar için tablolar yer alıyor.
+Bütçe yaparken toplu gönderimlerinizin çoğunun pazarlama kategorisinde olacağını varsayın ve tutarı Meta'nın Türkiye satırından, BSP kullanıyorsanız sağlayıcının kendi ücretini ekleyerek hesaplayın. Pencere kurallarını [WhatsApp 24 saat penceresi yazımızda](/blog/whatsapp-24-saat-penceresi) anlattık. [WhatsApp chatbot fiyat](/whatsapp-chatbot-fiyat) sayfamızda da senaryolar yer alıyor.
 
 ## Adım 8: İlk Gönderiminizi Yapın ve İzleyin (1 saat)
 
@@ -215,10 +212,10 @@ Banlanan numaranın geri açılması neredeyse imkansızdır. ETK kapsamında is
 
 Temel sistemi kurduktan sonra:
 
-- AI destekli yanıt: Marketing conversation'ı service conversation'a dönüştürerek ücreti sıfırlayın
+- AI destekli yanıt: Müşterinin yazdığı mesajlara pencere içinde hızlı yanıt verin; 1 Ekim 2026'dan beri hizmet mesajlarının yalnız aylık ilk 1.000'i ücretsizdir
 - Davranış bazlı segmentasyon: Son 30 günde sipariş veren, vermeyen, sepeti terk eden ayrı listelerle gönderim
 - Carousel mesaj formatı: 5'e kadar ürün kartını tek mesajda göstermek
-- Click-to-WhatsApp Facebook reklamları: Reklamdan tıklayan kullanıcı sizinle conversation başlatır, ücretsiz
+- Click-to-WhatsApp reklamları: Reklamdan gelen kullanıcıya pencere içinde yanıt verdiğinizde en fazla 7 gün süren ücretsiz giriş noktası penceresi açılır
 - CRM entegrasyonu: HubSpot, Salesforce gibi sistemlere bağlayın
 - [WhatsApp Business API kurulum](/blog/whatsapp-business-api-kurulum) ve [WhatsApp AI Asistanı](/whatsapp-ai-asistani) yazılarımızda bu taktikler örneklerle anlatılıyor
 
@@ -235,8 +232,8 @@ WhatsApp resmi limit söylemiyor ancak günde 5-10 broadcast (her biri 256 kişi
 **Şablon kaç defa reddedilirse hesabım kapanır?**
 Sınır yok ama 5+ reddedilen şablon hesap puanınızı düşürür ve "Quality Rating" değeriniz sarı/kırmızıya döner. Kırmızı rating mesaj gönderim limitinizi düşürür.
 
-**Conversation pricing dolar bazlı, kur dalgalanmasından nasıl korunurum?**
-Meta fiyatları USD olarak listeler ama bazı BSP'ler 6 aylık TL sabit fiyat sözleşmesi sunabilir. Sabit TL fiyat istiyorsanız bunu BSP sözleşmesine yazılı olarak ekletin.
+**Mesaj ücretleri dövizle mi, kur dalgalanmasından nasıl korunurum?**
+Meta'nın fiyatlandırma belgesine göre platformda etkin para birimleri arasında Türk lirası yoktur; para birimi mesajlaşma hesabı oluşturulurken seçilir ve sonradan değiştirilemez. BSP kullanıyorsanız TL fiyat ve sabit fiyat süresi gibi koşulları sağlayıcıyla yazılı olarak netleştirin.
 
 **KVKK denetiminde hangi belgeler istenir?**
 Aydınlatma metni, açık rıza formları, opt-in tarih ve IP logları, opt-out işlem kayıtları, veri saklama politikası. Tüm bunları sistematik tutmak için CRM gerekir. [CRM otomasyonu](/crm-otomasyonu) sayfamızda detay var.
