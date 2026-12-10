@@ -21,6 +21,7 @@ import sitemap from "../app/sitemap";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
+const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
 const req = (q: string, init?: RequestInit) => new Request(`https://portzenai.com/git/miespi${q}`, init);
 
 describe("miespi baglantilari ve yerlesim anahtarlari", () => {
@@ -86,9 +87,9 @@ describe("/git/miespi yonlendirmesi", () => {
   it("gunluk+yerlesim sayaci artar; bilinmeyen anahtar 'diger'e yazilir; kisisel veri sutunu yok", async () => {
     const db = await getDb();
     await db.query(`delete from miespi_clicks`);
-    for (let i = 0; i < 3; i++) await GET(req("?k=altyapi-hub", { headers: { "x-forwarded-for": "203.0.113.9", "user-agent": "Test/1", cookie: "a=b" } }));
-    await GET(req("?k=altyapi-hub-bilgi"));
-    await GET(req("?k=uydurma"));
+    for (let i = 0; i < 3; i++) await GET(req("?k=altyapi-hub", { headers: { "x-forwarded-for": "203.0.113.9", "user-agent": CHROME, cookie: "a=b" } }));
+    await GET(req("?k=altyapi-hub-bilgi", { headers: { "user-agent": CHROME } }));
+    await GET(req("?k=uydurma", { headers: { "user-agent": CHROME } }));
     const rows = (await db.query<{ placement: string; n: number }>(`select placement, n from miespi_clicks order by placement`)).rows;
     expect(rows.map((r) => [r.placement, Number(r.n)])).toEqual([
       ["altyapi-hub", 3],
@@ -98,13 +99,13 @@ describe("/git/miespi yonlendirmesi", () => {
     const cols = (await db.query<{ column_name: string }>(`select column_name from information_schema.columns where table_name='miespi_clicks'`)).rows.map((r) => r.column_name).sort();
     expect(cols).toEqual(["day", "n", "placement"]);
     const dump = JSON.stringify((await db.query(`select * from miespi_clicks`)).rows);
-    expect(dump).not.toMatch(/203\.0\.113|Test\/1/);
+    expect(dump).not.toMatch(/203\.0\.113|Mozilla|Chrome/);
   });
   it("DB hatasinda bile yonlendirir", async () => {
     const db = await getDb();
     await db.query(`alter table miespi_clicks rename to miespi_clicks_x`);
     try {
-      const r = await GET(req("?k=footer"));
+      const r = await GET(req("?k=footer", { headers: { "user-agent": CHROME } }));
       expect(r.status).toBe(302);
       expect(r.headers.get("location")).toBe(MIESPI_INFO_URL);
     } finally {
@@ -144,10 +145,10 @@ describe("yerlesimler (SSR HTML)", () => {
 });
 
 describe("SEO", () => {
-  it("/git/miespi sitemap'te yok; robots Disallow listesi onu engellemez (noindex baslik gorulsun)", () => {
+  it("/git/miespi sitemap'te yok; robots /git/ yolunu engeller (bot ayrimi: iyi niyetli tarayicilar takip etmesin), rota noindex basligi tasir", () => {
     expect(sitemap().some((u) => u.url.includes("/git/"))).toBe(false);
     const r = robots();
     const rules = (Array.isArray(r.rules) ? r.rules : [r.rules])[0];
-    expect(String(rules.disallow)).not.toContain("/git");
+    expect(rules.disallow).toContain("/git/");
   });
 });

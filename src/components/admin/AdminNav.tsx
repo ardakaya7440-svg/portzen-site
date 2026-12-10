@@ -10,7 +10,8 @@ const ITEMS = [
   { href: "/admin/fiyatlar", label: "Fiyatlar" },
   { href: "/admin/markalar", label: "Markalar" },
   { href: "/admin/yorumlar", label: "Müşteri yorumları" },
-  { href: "/admin/isler", label: "Görseller ve işler" }
+  { href: "/admin/isler", label: "Görseller ve işler" },
+  { href: "/admin/miespi", label: "Miespi tıklamaları" }
 ];
 
 export function AdminNav() {
