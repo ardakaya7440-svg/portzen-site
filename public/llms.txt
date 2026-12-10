@@ -85,6 +85,16 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [Idempotency Nedir?](https://portzenai.com/blog/idempotency-nedir)
 - [systemd Servisi Oluşturma](https://portzenai.com/blog/systemd-servisi-olusturma)
 - [Bağlam Penceresi (Context Window) Nedir?](https://portzenai.com/blog/baglam-penceresi-nedir)
+- [Web Tasarım Ajansı Ne Yapar, Nasıl Seçilir?](https://portzenai.com/blog/web-tasarim-ajansi-nasil-secilir)
+- [Kurumsal Web Sitesi Maliyetini Ne Belirler?](https://portzenai.com/blog/kurumsal-web-sitesi-maliyetini-ne-belirler)
+- [Özel Yazılım mı, Hazır Yazılım mı?](https://portzenai.com/blog/ozel-yazilim-mi-hazir-yazilim-mi)
+- [Ajansa Brief Nasıl Verilir?](https://portzenai.com/blog/ajansa-brief-nasil-verilir)
+- [Web Sitesi Güvenliği: 8 Temel Önlem](https://portzenai.com/blog/web-sitesi-guvenligi-temel-onlemler)
+- [Web Sitesi İçin KVKK: Aydınlatma Metni ve Çerezler](https://portzenai.com/blog/web-sitesi-kvkk-aydinlatma-cerez)
+- [Core Web Vitals Nedir? LCP, INP ve CLS](https://portzenai.com/blog/core-web-vitals-lcp-inp-cls)
+- [Küçük İşletmede Yapay Zekâ Otomasyonu: 7 İş Akışı](https://portzenai.com/blog/kucuk-isletme-yapay-zeka-otomasyon-is-akislari)
+- [Yapay Zekâ Asistanlarının Alıntılayabileceği İçerik Nasıl Yazılır?](https://portzenai.com/blog/yapay-zeka-asistanlari-icin-icerik-yazimi)
+- [llms.txt Nedir? Nasıl Hazırlanır?](https://portzenai.com/blog/llms-txt-nedir)
 
 ## Kurumsal
 
