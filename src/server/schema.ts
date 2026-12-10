@@ -122,5 +122,18 @@ export const MIGRATIONS: { id: number; sql: string[]; seed?: (q: Q) => Promise<v
         primary key (day, placement)
       )`
     ]
+  },
+  {
+    // MIESPI sayacı: bot/önizleme/otomasyon tıklamaları insan sayacına KARIŞMAZ. Yalnızca ek (additive):
+    // miespi_clicks (insan) olduğu gibi kalır, mevcut satırlar taşınmaz/silinmez; User-Agent saklanmaz.
+    id: 4,
+    sql: [
+      `create table miespi_bot_clicks (
+        day date not null,
+        placement text not null,
+        n int not null default 0,
+        primary key (day, placement)
+      )`
+    ]
   }
 ];
