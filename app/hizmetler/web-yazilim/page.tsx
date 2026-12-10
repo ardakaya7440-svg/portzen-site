@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MiespiBlock } from "@/components/partner/MiespiBlock";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { SERVICES, TONE_BG, TONE_TEXT } from "@/data/services";
@@ -140,6 +141,8 @@ export default function Page() {
         heading="Özel web uygulaması fiyatı"
         intro="Proje bedeli kapsama göre değiştiği için yalnızca başlangıç bedelini yazıyoruz; kesin bedel kapsam görüşmesinden sonra yazılı teklifte belirlenir. Tutarlar TL ve KDV hariçtir."
       />
+
+      <MiespiBlock placement="hizmet-web-yazilim" />
 
       <section className="py-section">
         <div className="mx-auto max-w-container px-6">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, Star } from "lucide-react";
 import { OFFICES } from "@/data/offices";
 import { GOOGLE_PROFILE, SOCIAL } from "@/data/social";
+import { MIESPI_COPY, miespiGo } from "@/lib/miespi";
 
 /**
  * Footer — Studiova düzeni, koyu zemin.
@@ -165,6 +166,16 @@ export function Footer() {
             <Col title="Kurumsal" items={KURUMSAL} />
             <Col title="Sektörel çözümler" items={SEKTOREL} />
             <Col title="Yasal" items={YASAL} />
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-white/50 mb-3">{MIESPI_COPY.footerTitle}</div>
+              <ul className="space-y-1.5 text-sm">
+                <li>
+                  <a href={miespiGo("footer")} rel="noopener" className="text-white/80 hover:text-lime transition-colors">
+                    {MIESPI_COPY.footerLabel}
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
