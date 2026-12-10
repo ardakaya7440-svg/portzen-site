@@ -110,5 +110,17 @@ export const MIGRATIONS: { id: number; sql: string[]; seed?: (q: Q) => Promise<v
       `create index leads_created_idx on leads (created_at desc)`,
       `create index leads_ip_idx on leads (ip_hash, created_at)`
     ]
+  },
+  {
+    // PORTZEN x MIESPI: çıkış tıklamalarının TOPLU günlük sayacı (kişisel veri yok: IP/UA/kimlik saklanmaz)
+    id: 3,
+    sql: [
+      `create table miespi_clicks (
+        day date not null,
+        placement text not null,
+        n int not null default 0,
+        primary key (day, placement)
+      )`
+    ]
   }
 ];

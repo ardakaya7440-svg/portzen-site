@@ -5,6 +5,8 @@ import { ArrowUpRight, CheckCircle2, ChevronRight, ExternalLink, Server, ShieldA
 import { Reveal } from "@/components/ui/reveal";
 import { Accordion } from "@/components/ui/accordion";
 import { InfraCta } from "@/components/infra/InfraCta";
+import { MiespiBlock } from "@/components/partner/MiespiBlock";
+import { MIESPI_INFRA_SLUGS } from "@/lib/miespi";
 import {
   INFRA_HUB_HREF,
   INFRA_SERVICES,
@@ -320,6 +322,10 @@ export default async function InfraServicePage(props: Props) {
           </div>
         </div>
       </section>
+
+      {(MIESPI_INFRA_SLUGS as readonly string[]).includes(svc.slug) && (
+        <MiespiBlock placement={`altyapi-${svc.slug}` as "altyapi-sunucu-bakim-guvenlik"} />
+      )}
 
       {/* CTA */}
       <section id="detaylari-konusalim" className="scroll-mt-24 py-section">

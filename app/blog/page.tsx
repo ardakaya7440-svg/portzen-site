@@ -5,6 +5,7 @@ import { getActiveCategories, CATEGORY_META, POSTS_PER_PAGE, getPaginatedPosts }
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
 import { Pagination } from "@/components/blog/Pagination";
+import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
   title: { absolute: "PORTZEN Blog — AI, Sosyal Medya, Otomasyon ve Web Yazılım Rehberi" },
@@ -41,6 +42,7 @@ export default function BlogIndexPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Blog", path: "/blog" }]} />
       {/* HERO */}
       <section className="relative overflow-hidden bg-white pt-12 md:pt-20">
         <div className="mx-auto max-w-container px-6 pb-16 md:pb-24">

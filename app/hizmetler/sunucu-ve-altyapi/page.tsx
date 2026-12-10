@@ -4,6 +4,7 @@ import { ArrowUpRight, Server } from "lucide-react";
 import { InfraCta } from "@/components/infra/InfraCta";
 import { INFRA_HUB_HREF, INFRA_SERVICES, infraHref } from "@/data/infra-services";
 import { pageRobots } from "@/lib/site-env";
+import { MiespiBlock } from "@/components/partner/MiespiBlock";
 
 const BASE = "https://portzenai.com";
 const URL_ = `${BASE}${INFRA_HUB_HREF}`;
@@ -123,6 +124,8 @@ export default function InfraHubPage() {
           </div>
         </section>
       ))}
+
+      <MiespiBlock placement="altyapi-hub" />
 
       <section className="py-section">
         <div className="mx-auto max-w-container px-6">
