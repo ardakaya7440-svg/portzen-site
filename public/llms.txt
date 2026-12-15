@@ -95,6 +95,14 @@ Not: Bu dosya bilgilendirme amaçlıdır. Altyapı hizmetlerinde sabit fiyat yay
 - [Küçük İşletmede Yapay Zekâ Otomasyonu: 7 İş Akışı](https://portzenai.com/blog/kucuk-isletme-yapay-zeka-otomasyon-is-akislari)
 - [Yapay Zekâ Asistanlarının Alıntılayabileceği İçerik Nasıl Yazılır?](https://portzenai.com/blog/yapay-zeka-asistanlari-icin-icerik-yazimi)
 - [llms.txt Nedir? Nasıl Hazırlanır?](https://portzenai.com/blog/llms-txt-nedir)
+- [Web Sitesi Tekliflerini Karşılaştırma: 7 Adım](https://portzenai.com/blog/web-sitesi-teklifleri-nasil-karsilastirilir)
+- [Mobil Uyumlu Tasarımda 9 Sık Hata](https://portzenai.com/blog/mobil-uyumlu-tasarim-hatalari)
+- [Alan Adı, Hosting ve Hesaplar Kimin Adına Olmalı?](https://portzenai.com/blog/alan-adi-hosting-hesaplari-kimin-adina-olmali)
+- [Web Sitesi Projesi Ne Kadar Sürer?](https://portzenai.com/blog/web-sitesi-projesi-ne-kadar-surer)
+- [Web Sitesini Yayına Almadan Önce Kontrol Listesi](https://portzenai.com/blog/web-sitesi-yayina-almadan-once-kontrol-listesi)
+- [Web Sitesi Yenileme mi, Sıfırdan Yapım mı?](https://portzenai.com/blog/web-sitesi-yenileme-mi-sifirdan-mi)
+- [İletişim Formu Neden Dönüşüm Getirmiyor?](https://portzenai.com/blog/iletisim-formu-donusum-hatalari)
+- [Web Sitesi Ölçümleme: Temel Metrikler](https://portzenai.com/blog/web-sitesi-olcumleme-temel-metrikler)
 
 ## Kurumsal
 
