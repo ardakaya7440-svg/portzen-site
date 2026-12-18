@@ -23,7 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/kvkk`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/gizlilik-politikasi`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/kullanim-sartlari`, lastModified: now, changeFrequency: "yearly", priority: 0.3 }
+    { url: `${BASE}/kullanim-sartlari`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/kiloplay/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/tr/kiloplay/gizlilik`, lastModified: now, changeFrequency: "yearly", priority: 0.3 }
   ];
 
   // SEO landing pages (money pages — yüksek priority)
