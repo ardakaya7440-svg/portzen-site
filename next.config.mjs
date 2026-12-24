@@ -59,15 +59,18 @@ const nextConfig = {
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
     ];
-    // CSP YALNIZ RAPOR (Report-Only): hiçbir şeyi engellemez; ihlaller /api/csp-report'a gelir (özet loglanır).
-    // Zorunlu kılmadan önce raporlar incelenmeli (inline script/stil + GA/Meta Pixel için 'unsafe-inline' geçici).
-    const cspRo = [
+    // CSP ZORLAYICI (24.12): 15-24.12 arasi 1132 Report-Only ihlal kaydi incelendi (canli konteyner logu):
+    //   623+8 static.cloudflareinsights.com (script-src; Cloudflare Web Analytics isaretcisi) -> script-src + connect-src'a eklendi,
+    //   500 img-src portzenai.com (www.portzenai.com sayfalari mutlak portzenai.com gorselleri yukler) -> img-src'ye iki alan adi eklendi,
+    //   1 script-src eval (tarayici eklentisi; unsafe-eval EKLENMEDI).
+    // 'unsafe-inline' (script/style) kalir: GA/Meta Pixel/JSON-LD satir ici; nonce'a gecis ayri is (kalan risk).
+    const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com",
+      "img-src 'self' data: blob: https://portzenai.com https://www.portzenai.com https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com",
+      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://cloudflareinsights.com",
       "media-src 'self' blob:",
       "object-src 'none'",
       "base-uri 'self'",
@@ -77,7 +80,7 @@ const nextConfig = {
       'report-to csp-endpoint'
     ].join('; ');
     guvenlik.push(
-      { key: 'Content-Security-Policy-Report-Only', value: cspRo },
+      { key: 'Content-Security-Policy', value: csp },
       { key: 'Reporting-Endpoints', value: 'csp-endpoint="/api/csp-report"' }
     );
     const rules = [
