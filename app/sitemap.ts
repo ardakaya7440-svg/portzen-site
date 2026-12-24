@@ -30,7 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/blog`, ...(blogSon && { lastModified: blogSon }), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/kvkk`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/gizlilik-politikasi`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/kullanim-sartlari`, changeFrequency: "yearly", priority: 0.3 }
+    { url: `${BASE}/kullanim-sartlari`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/kiloplay/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/tr/kiloplay/gizlilik`, changeFrequency: "yearly", priority: 0.3 }
   ];
 
   // SEO landing pages (money pages — yüksek priority)
