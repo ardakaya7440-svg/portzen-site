@@ -103,7 +103,7 @@ export default async function LeadsPage(props: { searchParams: Promise<{ ok?: st
                       </a>
                     )}
                     {l.email && (
-                      <a href={`mailto:${l.email}`} className={btn("ghost", "sm")}>
+                      <a href={`mailto:${encodeURIComponent(l.email ?? "").replace(/%40/g, "@")}`} className={btn("ghost", "sm")}>
                         E-posta
                       </a>
                     )}
