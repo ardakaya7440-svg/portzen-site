@@ -68,10 +68,10 @@ describe("POST /api/csp-report", () => {
 });
 
 describe("next.config başlıkları", () => {
-  it("CSP yalnız Report-Only (zorunlu CSP yok) ve rapor noktası tanımlı", () => {
+  it("CSP zorlayıcı (Report-Only başlığı yok) ve rapor noktası tanımlı", () => {
     const s = fs.readFileSync("next.config.mjs", "utf8");
-    expect(s).toContain("Content-Security-Policy-Report-Only");
-    expect(s).not.toMatch(/key:\s*'Content-Security-Policy'/);
+    expect(s).toMatch(/key:\s*'Content-Security-Policy'/);
+    expect(s).not.toContain("Content-Security-Policy-Report-Only");
     expect(s).toContain("/api/csp-report");
   });
 });

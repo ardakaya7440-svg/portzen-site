@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
@@ -18,9 +19,17 @@ const ENDPOINT = "https://api.indexnow.org/indexnow";
 
 function authorized(req: NextRequest): boolean {
   const secret = process.env.CRON_SECRET;
-  if (!secret) return true;
-  if (req.headers.get("authorization") === `Bearer ${secret}`) return true;
-  return req.nextUrl.searchParams.get("secret") === secret;
+  // Gizli değer tanımsızsa kapalı kal (eskiden açıktı); canlıda CRON_SECRET tanımlı.
+  if (!secret) return false;
+  const eq = (a: string | null) => {
+    if (!a) return false;
+    const x = createHash("sha256").update(a).digest();
+    const y = createHash("sha256").update(secret).digest();
+    return timingSafeEqual(x, y);
+  };
+  const auth = req.headers.get("authorization");
+  if (auth?.startsWith("Bearer ") && eq(auth.slice(7))) return true;
+  return eq(req.nextUrl.searchParams.get("secret"));
 }
 
 export async function GET(req: NextRequest) {
