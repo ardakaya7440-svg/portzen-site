@@ -5,7 +5,6 @@ import { createElement } from "react";
 import { renderHtml } from "./helpers/render";
 import { ANA_SAYFA_H1, HeroKimlik } from "@/components/home/HeroKimlik";
 import { OG_GORSEL } from "@/lib/og-gorsel";
-import { metadata as layoutMeta } from "../app/layout";
 import { metadata as blogMeta } from "../app/blog/page";
 import { metadata as fiyatMeta } from "../app/fiyatlar/page";
 import { metadata as waMeta } from "../app/whatsapp-ai-asistani/page";
@@ -41,10 +40,12 @@ describe("ana sayfa H1: hizmet cümlesi", () => {
     expect(src.match(/<h1/g) ?? []).toHaveLength(0);
   });
   it("kök başlık/açıklama değişmedi (Organization şeması dahil dokunulmadı)", () => {
-    const t = layoutMeta.title as { default: string; template: string };
-    expect(t.default).toBe("PORTZEN — Sosyal medya yönetimi ve kişiye özel yazılım | İzmir");
-    expect(t.template).toBe("%s — PORTZEN");
-    expect(oku("app/layout.tsx")).toMatch(/Kazan/);
+    // app/layout.tsx next/font/local yüzünden vitest'te import edilemez; kaynaktan doğrulanır.
+    const src = oku("app/layout.tsx");
+    expect(src).toContain('default: "PORTZEN — Sosyal medya yönetimi ve kişiye özel yazılım | İzmir"');
+    expect(src).toContain('template: "%s — PORTZEN"');
+    expect(src).toMatch(/Kazan/);
+    expect(src).toMatch(/alternateName: \["PORTZEN AI", "PORTZEN"\]/);
   });
 });
 
