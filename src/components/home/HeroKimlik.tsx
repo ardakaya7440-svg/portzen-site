@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 /**
  * Ana sayfa hero kimlik bloğu (SEO 28.12): H1 artık "firma ne yapıyor?" sorusunu cevaplayan hizmet cümlesidir;
  * marka adı büyük wordmark olarak <p>'de kalır. Cümle sitedeki mevcut hizmet tanımlarından türetildi
- * (layout açıklaması: "İzmir merkezli sosyal medya ve yazılım ajansı"; hizmetler/fiyatlar: sosyal medya yönetimi,
- * yazılım geliştirme, WhatsApp AI asistanı) — yeni iddia yok.
+ * (layout title/açıklaması: "Sosyal medya yönetimi ve kişiye özel yazılım | İzmir", "sosyal medya ve yazılım ajansı").
+ * Sahip önceliği (28.12): ajans (sosyal medya) + yazılım öne çıkar; sunucu/bot/WhatsApp AI hizmetleri ikinci planda
+ * kalır (silinmedi, hizmet sayfalarında). Yeni iddia yok.
  */
-export const ANA_SAYFA_H1 = "İzmir'de sosyal medya yönetimi, yazılım geliştirme ve WhatsApp yapay zekâ asistanı";
+export const ANA_SAYFA_H1 = "İzmir'de sosyal medya yönetimi ve kişiye özel yazılım geliştirme ajansı";
 
 export function HeroKimlik({ cta }: { cta: ReactNode }) {
   return (

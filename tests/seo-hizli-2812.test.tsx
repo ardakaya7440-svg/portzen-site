@@ -1,12 +1,14 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderHtml } from "./helpers/render";
 import { ANA_SAYFA_H1, HeroKimlik } from "@/components/home/HeroKimlik";
+import { IZMIR_ADRES, KAZAN_ADRES, ORG_ADRESLER, ORG_KONUMLAR } from "@/data/org-konumlar";
+import { OFFICES } from "@/data/offices";
 import { OG_GORSEL } from "@/lib/og-gorsel";
 import { metadata as blogMeta } from "../app/blog/page";
-import { metadata as fiyatMeta } from "../app/fiyatlar/page";
+import { generateMetadata as fiyatMetaUret } from "../app/fiyatlar/page";
 import { metadata as waMeta } from "../app/whatsapp-ai-asistani/page";
 
 const oku = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
@@ -28,11 +30,12 @@ describe("ana sayfa H1: hizmet cümlesi", () => {
     expect(ANA_SAYFA_H1).toMatch(/İzmir/);
     expect(ANA_SAYFA_H1).toMatch(/sosyal medya/i);
     expect(ANA_SAYFA_H1).toMatch(/yazılım/i);
-    expect(ANA_SAYFA_H1).toMatch(/WhatsApp/);
+    expect(ANA_SAYFA_H1).toMatch(/ajans/i);
+    expect(ANA_SAYFA_H1).not.toMatch(/WhatsApp|sunucu|bot|onion/i); // ikinci plan hizmetler H1'de değil
     expect(ANA_SAYFA_H1.length).toBeLessThanOrEqual(90);
     // Her anahtar ifade site metinlerinde zaten geçiyor
-    const sayfa = oku("app/page.tsx") + oku("app/layout.tsx") + oku("app/whatsapp-ai-asistani/page.tsx");
-    for (const k of ["sosyal medya", "yazılım", "WhatsApp"]) expect(sayfa.toLowerCase()).toContain(k.toLowerCase());
+    const sayfa = oku("app/page.tsx") + oku("app/layout.tsx");
+    for (const k of ["sosyal medya", "yazılım", "ajans"]) expect(sayfa.toLowerCase()).toContain(k.toLowerCase());
   });
   it("ana sayfa kaynağı H1'i HeroKimlik'ten alır; sayfada ikinci H1 yok", () => {
     const src = oku("app/page.tsx");
@@ -46,6 +49,7 @@ describe("ana sayfa H1: hizmet cümlesi", () => {
     expect(src).toContain('template: "%s — PORTZEN"');
     expect(src).toMatch(/Kazan/);
     expect(src).toMatch(/alternateName: \["PORTZEN AI", "PORTZEN"\]/);
+    expect(src).toContain("address: ORG_ADRESLER");
   });
 });
 
@@ -56,7 +60,7 @@ describe("blog başlıkları: marka bir kez", () => {
       const src = oku(k);
       // title alanları (openGraph.title hariç: onlara şablon uygulanmaz)
       const basliklar = [...src.matchAll(/^\s{2,4}title: (`[^`]*`|"[^"]*")/gm)].map((m) => m[1].slice(1, -1));
-      expect(basliklar.length, k).toBeGreaterThan(0);
+      if (!k.includes("[slug]")) expect(basliklar.length, k).toBeGreaterThan(0); // [slug]: başlık post.title değişkeni (aşağıda ayrıca doğrulanır)
       for (const b of basliklar) expect(markaSay(sablon(b)), `${k}: ${b}`).toBe(1);
     }
     expect(oku(kaynaklar[0])).toMatch(/: post\.title,/);
@@ -75,7 +79,8 @@ describe("og:image: openGraph tanımlayan sayfalar görsel taşır", () => {
     expect(OG_GORSEL[0].url).toBe("https://portzenai.com/og-image.png");
     expect(() => readFileSync(join(process.cwd(), "public/og-image.png"))).not.toThrow();
   });
-  it("metadata nesneleri", () => {
+  it("metadata nesneleri", async () => {
+    const fiyatMeta = await fiyatMetaUret();
     for (const m of [blogMeta, fiyatMeta, waMeta]) expect((m.openGraph as { images?: unknown }).images).toEqual(OG_GORSEL);
   });
   it.each([
@@ -94,5 +99,42 @@ describe("og:image: openGraph tanımlayan sayfalar görsel taşır", () => {
 describe("yapılandırma", () => {
   it("x-powered-by kapalı", () => {
     expect(oku("next.config.mjs")).toMatch(/poweredByHeader: false/);
+  });
+});
+
+describe("Organization konumları (İzmir + Kazan)", () => {
+  it("adresler önceki şemadaki metinlerle aynı; location iki ayrı Place", () => {
+    expect(IZMIR_ADRES.streetAddress).toBe("Adatepe Mah., Doğuş Cd. No:207 D:Z, Merkez Yerleşke");
+    expect(IZMIR_ADRES.addressLocality).toBe("Buca");
+    expect(KAZAN_ADRES.streetAddress).toBe("IT Park, Peterburgskaya ul. 52");
+    expect(KAZAN_ADRES.addressCountry).toBe("RU");
+    expect(ORG_ADRESLER).toHaveLength(2);
+    expect(ORG_KONUMLAR.map((k) => k["@type"])).toEqual(["Place", "Place"]);
+    expect(ORG_KONUMLAR.map((k) => k.address.addressLocality)).toEqual(["Buca", "Kazan"]);
+    expect(() => JSON.parse(JSON.stringify(ORG_KONUMLAR))).not.toThrow();
+  });
+  it("layout şeması location kullanır; ofis listesiyle (OFFICES) tutarlı", () => {
+    expect(oku("app/layout.tsx")).toContain("location: ORG_KONUMLAR");
+    expect(OFFICES.map((o) => o.city)).toEqual(["İzmir", "Kazan"]);
+  });
+});
+
+describe("robots: AI botlarına açık izin, gizli yollar korunur", () => {
+  it("üretimde * ve AI grubu aynı disallow'u taşır; hazırlıkta hepsi kapalı", async () => {
+    vi.resetModules();
+    vi.doMock("@/lib/site-env", () => ({ IS_PRODUCTION_SITE: true }));
+    const prod = (await import("../app/robots")).default();
+    const kurallar = prod.rules as { userAgent: string | string[]; allow?: string; disallow?: string[] }[];
+    expect(kurallar).toHaveLength(2);
+    expect(kurallar[0].userAgent).toBe("*");
+    expect(kurallar[1].userAgent).toEqual(expect.arrayContaining(["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]));
+    expect(kurallar[1].disallow).toEqual(kurallar[0].disallow);
+    expect(kurallar[1].disallow).toEqual(["/api/", "/admin", "/git/"]);
+    expect(prod.sitemap).toBe("https://portzenai.com/sitemap.xml");
+    vi.resetModules();
+    vi.doMock("@/lib/site-env", () => ({ IS_PRODUCTION_SITE: false }));
+    const stg = (await import("../app/robots")).default();
+    expect(stg.rules).toEqual([{ userAgent: "*", disallow: "/" }]);
+    vi.doUnmock("@/lib/site-env");
   });
 });
