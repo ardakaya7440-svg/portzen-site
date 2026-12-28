@@ -1,3 +1,4 @@
+import { ORG_ADRESLER, ORG_KONUMLAR } from "@/data/org-konumlar";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -95,24 +96,8 @@ const organizationSchema = {
     sameAs: ["https://www.instagram.com/ardakaya.ai/", "https://www.linkedin.com/in/arda-kaya-011861269/"]
   },
   slogan: "Sosyal medyanızı yönetiriz. Yazılımınızı geliştiririz.",
-  address: [
-    {
-      "@type": "PostalAddress",
-      streetAddress: "Adatepe Mah., Doğuş Cd. No:207 D:Z, Merkez Yerleşke",
-      postalCode: "35390",
-      addressLocality: "Buca",
-      addressRegion: "İzmir",
-      addressCountry: "TR"
-    },
-    {
-      "@type": "PostalAddress",
-      name: "PORTZEN Kazan ofisi (IT Park)",
-      streetAddress: "IT Park, Peterburgskaya ul. 52",
-      addressLocality: "Kazan",
-      addressRegion: "Tataristan",
-      addressCountry: "RU"
-    }
-  ],
+  address: ORG_ADRESLER,
+  location: ORG_KONUMLAR,
   areaServed: [
     { "@type": "Country", name: "Türkiye" },
     { "@type": "City", name: "İzmir" },

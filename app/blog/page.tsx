@@ -6,12 +6,14 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
 import { Pagination } from "@/components/blog/Pagination";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
+import { OG_GORSEL } from "@/lib/og-gorsel";
 
 export const metadata: Metadata = {
   title: { absolute: "PORTZEN Blog — AI, Sosyal Medya, Otomasyon ve Web Yazılım Rehberi" },
   description:
     "Yapay zeka, WhatsApp asistanları, sosyal medya yönetimi, otomasyon sistemleri ve web tasarımı üzerine KOBİ'ler için pratik rehberler. PORTZEN'in editör seçkisi.",
   openGraph: {
+    images: OG_GORSEL,
     title: "PORTZEN Blog — KOBİ'ler İçin AI & Dijital Büyüme Rehberleri",
     description:
       "Yapay zeka, sosyal medya, otomasyon ve web yazılım konularında düzenli güncellenen pratik rehberler.",
