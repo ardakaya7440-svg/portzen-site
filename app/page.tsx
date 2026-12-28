@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone, Star } from "lucide-react";
+import { HeroKimlik } from "@/components/home/HeroKimlik";
 import { Reveal } from "@/components/ui/reveal";
 import { formatTL, type Prices, familyAvailable, singleAvailable, PRICE_CONTACT_INLINE } from "@/data/pricing";
 import { getPrices } from "@/server/price-source";
@@ -150,31 +151,21 @@ export default async function HomePage(){
         <div className="absolute inset-0 bg-black/40" aria-hidden />
         <div className="relative mx-auto w-full max-w-container px-6 pb-14 lg:pb-20 pt-32">
           <Reveal>
-            <div className="flex items-start gap-4 max-w-xl">
-              <span className="mt-1 h-7 w-7 shrink-0 rounded-full bg-lime" aria-hidden />
-              <p className="text-white/80 text-lg leading-relaxed">
-                Sosyal medyanızı <span className="text-lime">yönetiriz</span>. Yazılımınızı{" "}
-                <span className="text-lime">geliştiririz</span>. İzmir merkezli sosyal medya ve yazılım ajansı.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="mt-6 flex items-end gap-4 flex-wrap">
-              <h1 className="text-white font-bold leading-[0.95] tracking-tight text-[clamp(3.5rem,12vw,9.5rem)]">
-                PORTZEN
-              </h1>
-              <a
-                href={WHATSAPP}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp'tan yazın"
-                className="mb-3 inline-flex items-center rounded-full bg-lime p-1 pl-7"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-slate">
-                  <ArrowUpRight className="h-5 w-5" />
-                </span>
-              </a>
-            </div>
+            <HeroKimlik
+              cta={
+                <a
+                  href={WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp'tan yazın"
+                  className="mb-3 inline-flex items-center rounded-full bg-lime p-1 pl-7"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-slate">
+                    <ArrowUpRight className="h-5 w-5" />
+                  </span>
+                </a>
+              }
+            />
           </Reveal>
         </div>
       </section>

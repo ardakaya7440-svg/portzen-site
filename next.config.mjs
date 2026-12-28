@@ -17,6 +17,8 @@ const previewAliases = previewDataDir
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // SEO/güvenlik hijyeni (28.12): sürüm bilgisini sızdıran x-powered-by başlığını kapat.
+  poweredByHeader: false,
   // Yerel geliştirmede ayrı derleme klasörü kullanılabilsin (önizleme sunucusuyla çakışmasın)
   distDir: process.env.NEXT_DIST_DIR || '.next',
   // Sunucu tarafı veritabanı/görsel paketleri paketlenmeden Node'da çalışsın

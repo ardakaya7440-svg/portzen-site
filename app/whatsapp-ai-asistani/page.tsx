@@ -23,6 +23,7 @@ import { ServiceAtAGlance } from "@/components/visual/ServiceAtAGlance";
 import { MoreDetails } from "@/components/visual/MoreDetails";
 import { type Prices } from "@/data/pricing";
 import { getPrices } from "@/server/price-source";
+import { OG_GORSEL } from "@/lib/og-gorsel";
 
 export const metadata: Metadata = {
   title: { absolute: "WhatsApp AI Asistanı | 7/24 Müşteri Temsilcisi — PORTZEN" },
@@ -37,6 +38,7 @@ export const metadata: Metadata = {
     "kobi whatsapp asistanı"
   ],
   openGraph: {
+    images: OG_GORSEL,
     type: "website",
     locale: "tr_TR",
     url: "https://portzenai.com/whatsapp-ai-asistani",

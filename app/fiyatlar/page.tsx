@@ -10,6 +10,7 @@ import {
 } from "@/components/pricing/PricingSection";
 import { type FamilyId, TIER_NAMES, familyOffersSchema, formatTL, whatsappUrl, QUOTA_NOTE, WEB_MAINTENANCE_HOURS, tierPriceLabel, type Prices, singleAvailable, PRICE_CONTACT_INLINE } from "@/data/pricing";
 import { getPrices } from "@/server/price-source";
+import { OG_GORSEL } from "@/lib/og-gorsel";
 
 const buildSm = (B: Prices) => {
   const { PRICING } = B;
@@ -34,6 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
     : "PORTZEN paket kapsamları tek sayfada: sosyal medya, video, reklam, AI müşteri asistanı, otomasyon ve web paketleri. Güncel fiyat bilgisi için bizimle iletişime geçin.",
   alternates: { canonical: "https://portzenai.com/fiyatlar" },
   openGraph: {
+    images: OG_GORSEL,
     type: "website",
     locale: "tr_TR",
     url: "https://portzenai.com/fiyatlar",

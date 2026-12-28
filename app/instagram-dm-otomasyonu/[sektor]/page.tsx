@@ -13,6 +13,7 @@ import {
   getSectorSlugsForService
 } from "@/lib/landings";
 import { getPrices } from "@/server/price-source";
+import { OG_GORSEL } from "@/lib/og-gorsel";
 
 const SERVICE = "instagram-dm-otomasyonu" as const;
 
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: data.description,
     keywords: data.keywords,
     openGraph: {
+      images: OG_GORSEL,
       type: "website",
       locale: "tr_TR",
       url,
