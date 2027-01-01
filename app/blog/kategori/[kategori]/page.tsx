@@ -11,6 +11,7 @@ import {
 } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
+import { OG_GORSEL } from "@/lib/og-gorsel";
 
 interface Props {
   params: Promise<{ kategori: string }>;
@@ -23,12 +24,13 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const cat = ALL_CATEGORIES.find((c) => c.slug === params.kategori);
-  if (!cat) return { title: "Kategori bulunamadı — PORTZEN Blog" };
+  if (!cat) return { title: "Kategori bulunamadı" };
   return {
-    title: `${cat.label} — PORTZEN Blog`,
+    title: `${cat.label} — Blog`,
     description: `${cat.label} kategorisindeki tüm PORTZEN blog yazıları. KOBİ'ler için pratik rehberler.`,
     alternates: { canonical: `https://portzenai.com/blog/kategori/${cat.slug}` },
     openGraph: {
+      images: OG_GORSEL,
       title: `${cat.label} — PORTZEN Blog`,
       description: `${cat.label} kategorisindeki tüm rehberler.`,
       type: "website",

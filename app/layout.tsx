@@ -1,3 +1,4 @@
+import { ORG_ADRESLER, ORG_KONUMLAR } from "@/data/org-konumlar";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -27,14 +28,17 @@ const manrope = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://portzenai.com"),
   title: {
-    default: "PORTZEN — Sosyal medya yönetimi ve kişiye özel yazılım | İzmir",
+    default: "PORTZEN — Sosyal medya yönetimi ve iş otomasyonu | İzmir",
     template: "%s — PORTZEN"
   },
   description:
-    "PORTZEN, İzmir merkezli sosyal medya ve yazılım ajansı. Instagram, TikTok ve LinkedIn hesaplarınızı yönetir; web sitesi, mobil uygulama ve iç sistem geliştirir. Ücretsiz ilk görüşme, ardından yazılı teklif.",
+    "PORTZEN, İzmir merkezli ve Kazan ofisli sosyal medya ve otomasyon ajansı: hesap yönetimi, içerik, WhatsApp ve CRM otomasyonu. Ücretsiz ilk görüşme.",
   keywords: [
     "sosyal medya ajansı izmir",
     "sosyal medya yönetimi",
+    "iş otomasyonu",
+    "crm otomasyonu",
+    "instagram dm otomasyonu",
     "yazılım ajansı izmir",
     "web sitesi yapımı",
     "mobil uygulama geliştirme",
@@ -47,15 +51,15 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     url: "https://portzenai.com",
     siteName: "PORTZEN",
-    title: "PORTZEN — Sosyal medya yönetimi ve kişiye özel yazılım",
+    title: "PORTZEN — Sosyal medya yönetimi ve iş otomasyonu",
     description:
-      "Sosyal medyanızı yönetiriz. Yazılımınızı geliştiririz. Ücretsiz ilk görüşme, ardından yazılı teklif.",
+      "Sosyal medyanızı yönetiriz. İşlerinizi otomatikleştiririz. Ücretsiz ilk görüşme, ardından yazılı teklif.",
     images: [{ url: "https://portzenai.com/og-image.png", width: 1200, height: 630, alt: "PORTZEN" }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "PORTZEN — Sosyal medya yönetimi ve kişiye özel yazılım",
-    description: "Sosyal medyanızı yönetiriz. Yazılımınızı geliştiririz.",
+    title: "PORTZEN — Sosyal medya yönetimi ve iş otomasyonu",
+    description: "Sosyal medyanızı yönetiriz. İşlerinizi otomatikleştiririz.",
     images: ["https://portzenai.com/og-image.png"]
   },
   alternates: { canonical: "https://portzenai.com" },
@@ -74,7 +78,7 @@ const organizationSchema = {
   name: "PORTZEN",
   alternateName: ["PORTZEN AI", "PORTZEN"],
   description:
-    "İzmir merkezli sosyal medya ve yazılım ajansı. Sosyal medya yönetimi, içerik üretimi, web sitesi, mobil uygulama ve işletmeye özel iç sistemler. Tek ekip, tek muhatap.",
+    "İzmir merkezli ve Kazan ofisli sosyal medya ve iş otomasyonu ajansı. Sosyal medya yönetimi, içerik üretimi, WhatsApp ve CRM otomasyonu; ayrıca web sitesi, mobil uygulama ve işletmeye özel iç sistemler. Tek ekip, tek muhatap.",
   url: "https://portzenai.com",
   logo: {
     "@type": "ImageObject",
@@ -94,25 +98,9 @@ const organizationSchema = {
     jobTitle: "Kurucu",
     sameAs: ["https://www.instagram.com/ardakaya.ai/", "https://www.linkedin.com/in/arda-kaya-011861269/"]
   },
-  slogan: "Sosyal medyanızı yönetiriz. Yazılımınızı geliştiririz.",
-  address: [
-    {
-      "@type": "PostalAddress",
-      streetAddress: "Adatepe Mah., Doğuş Cd. No:207 D:Z, Merkez Yerleşke",
-      postalCode: "35390",
-      addressLocality: "Buca",
-      addressRegion: "İzmir",
-      addressCountry: "TR"
-    },
-    {
-      "@type": "PostalAddress",
-      name: "PORTZEN Kazan ofisi (IT Park)",
-      streetAddress: "IT Park, Peterburgskaya ul. 52",
-      addressLocality: "Kazan",
-      addressRegion: "Tataristan",
-      addressCountry: "RU"
-    }
-  ],
+  slogan: "Sosyal medyanızı yönetiriz. İşlerinizi otomatikleştiririz.",
+  address: ORG_ADRESLER,
+  location: ORG_KONUMLAR,
   areaServed: [
     { "@type": "Country", name: "Türkiye" },
     { "@type": "City", name: "İzmir" },
@@ -169,7 +157,7 @@ const websiteSchema = {
   "@id": "https://portzenai.com/#website",
   url: "https://portzenai.com",
   name: "PORTZEN",
-  description: "Sosyal medya yönetimi ve kişiye özel yazılım",
+  description: "Sosyal medya yönetimi ve iş otomasyonu",
   inLanguage: "tr-TR",
   publisher: { "@id": "https://portzenai.com/#organization" }
 };

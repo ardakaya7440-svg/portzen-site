@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
 import { Pagination } from "@/components/blog/Pagination";
+import { OG_GORSEL } from "@/lib/og-gorsel";
 
 interface Props {
   params: Promise<{ number: string }>;
@@ -25,14 +26,15 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const page = parseInt(params.number, 10);
-  if (isNaN(page) || page < 2) return { title: "Sayfa bulunamadı — PORTZEN Blog" };
+  if (isNaN(page) || page < 2) return { title: "Sayfa bulunamadı" };
   const { totalPages } = getPaginatedPosts(page);
   const url = `https://portzenai.com/blog/sayfa/${page}`;
   return {
-    title: `PORTZEN Blog — Sayfa ${page} / ${totalPages}`,
+    title: `Blog — Sayfa ${page} / ${totalPages}`,
     description: `AI, sosyal medya, otomasyon ve web yazılım rehberleri. PORTZEN Blog sayfa ${page}.`,
     alternates: { canonical: url },
     openGraph: {
+      images: OG_GORSEL,
       type: "website",
       url,
       title: `PORTZEN Blog — Sayfa ${page}`,

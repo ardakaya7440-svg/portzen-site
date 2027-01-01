@@ -20,14 +20,15 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const post = await getPostBySlug(params.slug);
-  if (!post) return { title: "Yazı bulunamadı — PORTZEN Blog" };
+  if (!post) return { title: "Yazı bulunamadı" };
 
   const url = `https://portzenai.com/blog/${post.slug}`;
   const og = post.ogImage ? `https://portzenai.com${post.ogImage}` : "https://portzenai.com/og-image.png";
 
   return {
-    // seoTitle yalnızca yeni yazılarda var; mevcut yazıların <title> çıktısı değişmez
-    title: post.seoTitle ? { absolute: `${post.seoTitle} — PORTZEN Blog` } : `${post.title} — PORTZEN Blog`,
+    // seoTitle yalnızca yeni yazılarda var. SEO 28.12: kök şablon "%s — PORTZEN" eki eklediği için
+    // seoTitle yoksa yalnız yazı başlığı verilir (eskiden "… — PORTZEN Blog — PORTZEN": çift marka).
+    title: post.seoTitle ? { absolute: `${post.seoTitle} — PORTZEN Blog` } : post.title,
     description: post.description,
     keywords: post.keywords,
     authors: [{ name: post.author }],
