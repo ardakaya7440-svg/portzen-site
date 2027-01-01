@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 /**
  * Ana sayfa hero kimlik bloğu (SEO 28.12): H1 artık "firma ne yapıyor?" sorusunu cevaplayan hizmet cümlesidir;
  * marka adı büyük wordmark olarak <p>'de kalır. Cümle sitedeki mevcut hizmet tanımlarından türetildi
- * (layout title/açıklaması: "Sosyal medya yönetimi ve kişiye özel yazılım | İzmir", "sosyal medya ve yazılım ajansı").
- * Sahip önceliği (28.12): ajans (sosyal medya) + yazılım öne çıkar; sunucu/bot/WhatsApp AI hizmetleri ikinci planda
- * kalır (silinmedi, hizmet sayfalarında). Yeni iddia yok.
+ * (layout title/açıklaması).
+ * Sahip kararı (01.01.2027): PORTZEN'de sosyal medya ve otomasyon birlikte öne çıkar; yazılım ve sunucu hizmetleri
+ * ikinci planda kalır (silinmedi, hizmet sayfalarında). Eğitim/danışmanlık PORTZEN'de geçmez. Yeni iddia yok.
  */
-export const ANA_SAYFA_H1 = "İzmir'de sosyal medya yönetimi ve kişiye özel yazılım geliştirme ajansı";
+export const ANA_SAYFA_H1 = "İzmir merkezli sosyal medya yönetimi ve iş otomasyonu ajansı";
 
 export function HeroKimlik({ cta }: { cta: ReactNode }) {
   return (
@@ -17,8 +17,8 @@ export function HeroKimlik({ cta }: { cta: ReactNode }) {
         <div>
           <h1 className="text-white text-xl lg:text-2xl font-semibold leading-snug">{ANA_SAYFA_H1}</h1>
           <p className="mt-2 text-white/80 text-lg leading-relaxed">
-            Sosyal medyanızı <span className="text-lime">yönetiriz</span>. Yazılımınızı{" "}
-            <span className="text-lime">geliştiririz</span>.
+            Sosyal medyanızı <span className="text-lime">yönetiriz</span>. İşlerinizi{" "}
+            <span className="text-lime">otomatikleştiririz</span>.
           </p>
         </div>
       </div>
