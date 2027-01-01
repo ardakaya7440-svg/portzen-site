@@ -171,9 +171,17 @@ describe("C3: llms.txt", () => {
   it("bölüm sırası: sosyal medya, otomasyon, fiyatlar, web ve yazılım önde", () => {
     expect(basliklar.slice(0, 4)).toEqual(["Sosyal medya hizmetleri", "Otomasyon hizmetleri", "Fiyatlar", "Web ve yazılım"]);
   });
-  it("iki ofis var; sunucu/onion/eğitim/danışmanlık/7 kişi yok", () => {
+  it("iki ofis var; eğitim/danışmanlık/7 kişi yok; sunucu/onion yalnız 'Diğer hizmetler' bölümünde (sonda)", () => {
     expect(txt).toMatch(/İzmir/);
     expect(txt).toMatch(/Kazan/);
-    expect(txt).not.toMatch(/onion|\.onion|Tor |sunucu|Coolify|eğitim|danışmanlık|7 kişi/i);
+    expect(txt).not.toMatch(/eğitim|danışmanlık|7 kişi/i);
+    const diger = txt.indexOf("## Diğer hizmetler");
+    expect(diger).toBeGreaterThan(txt.indexOf("## Ofisler"));
+    expect(txt.slice(0, diger)).not.toMatch(/onion|sunucu|Coolify/i);
+    expect(txt.slice(diger)).toMatch(/onion-web-sitesi/);
+  });
+  it("production'daki tüm bağlantılar korunur (92 satır + ek bölüm bağlantıları)", () => {
+    const linkler = (txt.match(/https:\/\/portzenai\.com\//g) ?? []).length;
+    expect(linkler).toBeGreaterThanOrEqual(92);
   });
 });
