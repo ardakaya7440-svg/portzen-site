@@ -23,7 +23,24 @@ export const KAZAN_ADRES = {
 
 export const ORG_ADRESLER = [IZMIR_ADRES, KAZAN_ADRES];
 
+/**
+ * İki ofis için ayrı Place düğümü (SEO 01.01.2027). Ofis düğümlerinde YALNIZ şehir/ülke bilgisi var;
+ * sokak adresi, posta kodu ve telefon Place düğümlerine yazılmaz (uydurma adres yok).
+ */
+export const OFIS_IZMIR_ID = "https://portzenai.com/#ofis-izmir";
+export const OFIS_KAZAN_ID = "https://portzenai.com/#ofis-kazan";
+
 export const ORG_KONUMLAR = [
-  { "@type": "Place", name: "PORTZEN İzmir merkez ofis", address: IZMIR_ADRES },
-  { "@type": "Place", name: "PORTZEN Kazan ofisi (IT Park)", address: KAZAN_ADRES }
+  {
+    "@type": "Place",
+    "@id": OFIS_IZMIR_ID,
+    name: "PORTZEN İzmir merkez ofis",
+    address: { "@type": "PostalAddress", addressLocality: "İzmir", addressCountry: "TR" }
+  },
+  {
+    "@type": "Place",
+    "@id": OFIS_KAZAN_ID,
+    name: "PORTZEN Kazan ofisi",
+    address: { "@type": "PostalAddress", addressLocality: "Kazan", addressCountry: "RU" }
+  }
 ];
